@@ -1,0 +1,25 @@
+name: Probar fuentes
+on:
+  workflow_dispatch:
+    inputs:
+      artista:
+        description: "Artista"
+        required: true
+      album:
+        description: "Álbum"
+        required: true
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - working-directory: agent
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          ARTISTA: ${{ github.event.inputs.artista }}
+          ALBUM: ${{ github.event.inputs.album }}
+        run: python probar.py "$ARTISTA" "$ALBUM"

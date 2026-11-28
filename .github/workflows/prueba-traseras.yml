@@ -1,0 +1,27 @@
+name: Prueba de contraportadas
+
+on:
+  workflow_dispatch:
+    inputs:
+      n_albums:
+        description: "Cantidad de álbumes al azar"
+        default: "10"
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KOOFR_EMAIL: ${{ secrets.KOOFR_EMAIL }}
+      KOOFR_APP_PASSWORD: ${{ secrets.KOOFR_APP_PASSWORD }}
+      KOOFR_FOLDER: ${{ secrets.KOOFR_FOLDER }}
+      DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+      CLOUDS: ${{ secrets.CLOUDS }}
+      N_ALBUMS: ${{ github.event.inputs.n_albums }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r agent/requirements.txt
+      - run: cd agent && python prueba_traseras.py

@@ -1,0 +1,175 @@
+[
+ {
+  "artista": "Brujería",
+  "album": "Raza odiada",
+  "año": 1995,
+  "sello": "Roadrunner",
+  "generos": [
+   "Grindcore",
+   "Death metal",
+   "Groove metal",
+   "Sludge metal"
+  ],
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Attaque 77",
+  "album": "El cielo puede esperar",
+  "año": 1990,
+  "sello": "Radio Trípoli",
+  "generos": [
+   "Punk rock",
+   "Pop punk"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "2 Minutos",
+  "album": "Valentín Alsina",
+  "año": 1994,
+  "generos": [
+   "Punk rock",
+   "Street punk"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Café Tacvba",
+  "album": "Cuatro caminos",
+  "año": 2003,
+  "sello": "Universal Music México",
+  "generos": [
+   "Pop rock",
+   "Latin alternative"
+  ],
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Café Tacvba",
+  "album": "Re",
+  "año": 1994,
+  "sello": "Warner Music México",
+  "generos": [
+   "Latin alternative",
+   "Rock en español",
+   "Norteño"
+  ],
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Gustavo Cerati",
+  "album": "Ahí vamos",
+  "año": 2006,
+  "sello": "Sony BMG",
+  "generos": [
+   "Alternative rock",
+   "Power pop",
+   "Pop rock",
+   "Post-grunge",
+   "Hard rock"
+  ],
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Attaque 77",
+  "album": "Antihumano",
+  "año": 2003,
+  "generos": [
+   "Punk rock",
+   "Alternative rock",
+   "Pop punk"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Attaque 77",
+  "album": "Ángeles caídos",
+  "año": 1992,
+  "generos": [
+   "Punk rock",
+   "Alternative rock",
+   "Pop punk"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Divididos",
+  "album": "La era de la boludez",
+  "año": 1993,
+  "sello": "PolyGram",
+  "generos": [
+   "Hard rock",
+   "Rock psicodélico",
+   "Rock argentino"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Fito Páez",
+  "album": "Giros",
+  "año": 1985,
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Coldplay",
+  "album": "Parachutes",
+  "año": 2000,
+  "sello": "Parlophone",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Coldplay",
+  "album": "A Rush of Blood to the Head",
+  "año": 2002,
+  "sello": "Parlophone",
+  "generos": [
+   "Alternative rock",
+   "Post-Britpop",
+   "Indie rock"
+  ],
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Coldplay",
+  "album": "Mylo Xyloto",
+  "año": 2011,
+  "sello": "Parlophone",
+  "generos": [
+   "Alternative rock",
+   "Pop rock",
+   "Dance-rock",
+   "New wave"
+  ],
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "The Doors",
+  "album": "Morrison Hotel",
+  "año": 1970,
+  "sello": "Elektra",
+  "generos": [
+   "Blues rock",
+   "Psicodelia",
+   "R&B"
+  ],
+  "pais": "Estados Unidos",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "AC/DC",
+  "album": "Who Made Who",
+  "año": 1986,
+  "sello": "Albert",
+  "generos": [
+   "Hard rock"
+  ],
+  "pais": "Australia",
+  "fuente": "Wikipedia"
+ }
+]

@@ -1,0 +1,60 @@
+name: Agente de la nube
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 03:17 Uruguay (diaria, siempre)
+    - cron: "17 18 * * *"  # 15:17 Uruguay (segunda corrida, solo hasta el 3-dic-2026)
+    - cron: "47 */3 * * *" # cada 3 h: solo corre si la app pidió una ejecución (orden.json)
+  workflow_dispatch:
+    inputs:
+      max_albums:
+        description: "Máximo de álbumes por corrida"
+        default: "300"
+      solo:
+        description: "Solo álbumes cuya ruta contenga este texto (diagnóstico)"
+        default: ""
+      dry_run:
+        description: "Solo probar (no escribe)"
+        default: "false"
+
+concurrency:
+  group: agente-nube
+  cancel-in-progress: false
+
+jobs:
+  agente:
+    if: github.event_name != 'schedule' || github.event.schedule != '17 18 * * *' || github.run_started_at < '2026-12-04'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      KOOFR_EMAIL: ${{ secrets.KOOFR_EMAIL }}
+      KOOFR_APP_PASSWORD: ${{ secrets.KOOFR_APP_PASSWORD }}
+      KOOFR_FOLDER: ${{ secrets.KOOFR_FOLDER }}
+      SOLO: ${{ github.event.inputs.solo }}
+      DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+      CLOUDS: ${{ secrets.CLOUDS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Corrida diaria (honra lo pedido desde la app)
+        id: check
+        run: |
+          pip install -q requests
+          python agent/check_orden.py
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_DRY: ${{ github.event.inputs.dry_run }}
+      - name: Herramientas (gratis)
+        if: steps.check.outputs.run == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng
+      - if: steps.check.outputs.run == 'true'
+        run: pip install -r agent/requirements.txt
+      - if: steps.check.outputs.run == 'true'
+        run: python agent/agent.py
+        env:
+          MAX_ALBUMS: ${{ github.event.inputs.max_albums }}
+          DRY_RUN: ${{ steps.check.outputs.dry }}
+          ORDEN: ${{ steps.check.outputs.orden }}
