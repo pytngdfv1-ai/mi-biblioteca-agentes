@@ -11,7 +11,7 @@ import organizar
 ESQUEMA = 2
 FV = "1.92"   # versión de las reglas de completitud (al cambiar, se recalcula una vez)
 AGENT_KEYS = {"fv", "visual", "esquema", "temas", "archivos", "completitud", "revisado", "tipo", "idioma", "formatos_audio"}
-VACIO = (None, "", [], {})
+VACIO = (None, "", [], {}, 0)   # año 0 = dato basura de MusicBrainz: cuenta como vacío
 
 
 def _leer(cloud, path):
