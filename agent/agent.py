@@ -396,7 +396,7 @@ def run_cloud(cfg, maxn, dry):
     except Exception as e:
         print("Datos manuales falló:", e)
     today = now().strftime("%Y-%m-%d")
-    FUENTES_V = 8   # súbelo cuando se agreguen fuentes nuevas: reprocesa todo una vez
+    FUENTES_V = 9   # súbelo cuando se agreguen fuentes nuevas: reprocesa todo una vez
     if state.get("fuentes_v") != FUENTES_V and not dry:
         for s_ in state["albums"].values():
             s_["extras"] = None
