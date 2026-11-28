@@ -171,5 +171,75 @@
   ],
   "pais": "Australia",
   "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Attaque 77",
+  "album": "Otras canciones",
+  "año": 1995,
+  "sello": "Radio Trípoli",
+  "generos": [
+   "Punk rock",
+   "Pop punk"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Babasónicos",
+  "album": "Infame",
+  "año": 2003,
+  "sello": "Sony Music",
+  "generos": [
+   "Rock alternativo",
+   "Pop rock"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Soda Stereo",
+  "album": "Soda Stereo",
+  "año": 1984,
+  "sello": "CBS",
+  "generos": [
+   "Rock en español",
+   "New wave",
+   "Pop rock"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Fito Páez",
+  "album": "El amor después del amor",
+  "año": 1992,
+  "sello": "WEA",
+  "generos": [
+   "Pop rock",
+   "Rock en español"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Los Rodríguez",
+  "album": "Palabras más, palabras menos",
+  "año": 1995,
+  "generos": [
+   "Rock en español",
+   "Pop rock"
+  ],
+  "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Patricio Rey y sus Redonditos de Ricota",
+  "album": "Cordero Atado",
+  "año": 1993,
+  "generos": [
+   "Rock en español",
+   "Rock alternativo"
+  ],
+  "pais": "Argentina",
+  "fuente": "Wikipedia"
  }
 ]
