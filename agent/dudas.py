@@ -1,0 +1,69 @@
+"""Dudas de los agentes: el agente publica lo que no pudo resolver (dudas.json) y aplica las respuestas
+que el usuario deja desde la app (respuestas.json). Nunca borra datos: solo escribe campos de album.json."""
+import json
+
+AG = "_agente"
+CAMPOS = ("año", "sello", "generos", "pais", "titulo", "artista")
+
+
+def publicar(cloud, st, root, today):
+    """Escribe _agente/dudas.json con los datos dudosos pendientes de decidir."""
+    items = []
+    for path, d in sorted((st.get("dudosos") or {}).items()):
+        for c in d.get("campos", []):
+            campo = c.get("campo")
+            items.append({
+                "id": f"{path}|{campo}",
+                "agente": "datos",
+                "ruta": path[len(root):].strip("/"),
+                "artista": d.get("artista", ""),
+                "album": d.get("album", ""),
+                "campo": campo,
+                "pregunta": f"¿Qué {campo} es el correcto para {d.get('artista', '')} – {d.get('album', '')}?",
+                "opciones": [{"fuente": f, "valor": v} for f, v in c.get("valores", [])],
+            })
+    cloud.put(f"{AG}/dudas.json", json.dumps({"fecha": today, "items": items}, ensure_ascii=False).encode(), "application/json", overwrite=True)
+    return len(items)
+
+
+def aplicar(cloud, st, root, log=print):
+    """Lee _agente/respuestas.json: [{id, accion: aceptar|manual|descartar, valor}] y las aplica."""
+    ruta = f"{AG}/respuestas.json"
+    try:
+        if not cloud.exists(ruta):
+            return 0
+        resp = json.loads(cloud.get(ruta)).get("respuestas", [])
+    except Exception as e:
+        log("respuestas ilegibles:", e)
+        return 0
+    hechas = 0
+    for r in resp:
+        _id = r.get("id", "")
+        if "|" not in _id:
+            continue
+        path, campo = _id.rsplit("|", 1)
+        accion, valor = r.get("accion"), r.get("valor")
+        try:
+            if accion in ("aceptar", "manual") and campo in CAMPOS and valor not in (None, ""):
+                aj = f"{path}/album.json"
+                j = json.loads(cloud.get(aj)) if cloud.exists(aj) else {}
+                if campo == "generos" and isinstance(valor, str):
+                    valor = [g.strip() for g in valor.split(",") if g.strip()]
+                if campo == "año":
+                    valor = int(str(valor)[:4])
+                j[campo] = valor
+                cloud.put(aj, json.dumps(j, ensure_ascii=False, indent=2).encode(), "application/json", overwrite=True)
+                log(f"  duda aplicada {path} {campo} = {valor}")
+            # aceptar, manual o descartar: la duda deja de preguntarse
+            d = (st.get("dudosos") or {}).get(path)
+            if d:
+                d["campos"] = [c for c in d.get("campos", []) if c.get("campo") != campo]
+                if not d["campos"]:
+                    st["dudosos"].pop(path, None)
+            st.setdefault("dudas_resueltas", {})[_id] = accion
+            hechas += 1
+        except Exception as e:
+            log(f"  respuesta falló {_id}: {e}")
+    if hechas:
+        cloud.put(ruta, json.dumps({"respuestas": []}).encode(), "application/json", overwrite=True)
+    return hechas

@@ -8,6 +8,7 @@ import sys
 import time
 
 import clouds
+import dudas
 import extras
 import ficha
 import visual
@@ -381,6 +382,12 @@ def run_cloud(cfg, maxn, dry):
         state = {}
     state.setdefault("albums", {})
     state.setdefault("pendientes", {})
+    try:
+        n_resp = dudas.aplicar(cloud, state, root)
+        if n_resp:
+            print(f"Respuestas del usuario aplicadas: {n_resp}")
+    except Exception as e:
+        print("dudas.aplicar:", e)
     if not state.get("v190"):
         # Una vez: vuelve a revisar los álbumes ya "listos" para completar año / sello / géneros.
         for s_ in state["albums"].values():
@@ -481,6 +488,10 @@ def run_cloud(cfg, maxn, dry):
         md.append("")
     if state.get("duplicados"):
         cloud.put(f"{AG}/duplicados.md", organizar.informe(state), "text/markdown", overwrite=True)
+    try:
+        print(f"Dudas publicadas: {dudas.publicar(cloud, state, root, today)}")
+    except Exception as e:
+        print("dudas.publicar:", e)
     try:
         cand = sorted(set(SIN_AUDIO))
         top = [c for c in cand if not any(c != o and c.startswith(o + "/") for o in cand)]
