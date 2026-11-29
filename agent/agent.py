@@ -44,11 +44,15 @@ def load_configs():
     }]
 
 
+SIN_AUDIO = []   # carpetas (artista o disco) con archivos pero sin ningún audio dentro; se llena en scan()
+
+
 def scan(cloud, path, depth=0, out=None):
     """Álbumes = carpetas con audio. Devuelve [(ruta, archivos)]."""
     out = [] if out is None else out
     if depth > MAX_DEPTH:
         return out
+    n0 = len(out)
     items = cloud.list(path)
     files = [n for n, d in items if not d]
     if any(f.lower().endswith(AUDIO) for f in files):
@@ -56,6 +60,8 @@ def scan(cloud, path, depth=0, out=None):
     for n, d in items:
         if d and not n.startswith(("_", ".")):
             scan(cloud, f"{path}/{n}", depth + 1, out)
+    if len(out) == n0 and depth >= 2 and items:
+        SIN_AUDIO.append(path)
     return out
 
 
@@ -471,6 +477,14 @@ def run_cloud(cfg, maxn, dry):
         md.append("")
     if state.get("duplicados"):
         cloud.put(f"{AG}/duplicados.md", organizar.informe(state), "text/markdown", overwrite=True)
+    try:
+        cand = sorted(set(SIN_AUDIO))
+        top = [c for c in cand if not any(c != o and c.startswith(o + "/") for o in cand)]
+        sa = {"fecha": today, "items": [{"ruta": c[len(root):].strip("/")} for c in top]}
+        cloud.put(f"{AG}/sin_audio.json", json.dumps(sa, ensure_ascii=False).encode(), "application/json", overwrite=True)
+        print(f"Carpetas sin audio: {len(top)}")
+    except Exception as e:
+        print("sin audio:", e)
     try:
         malubicados.guardar(cloud, malubicados.construir(cloud, state, root), AG, today)
         for b_ in malubicados.borrar_vacias(cloud, root):
