@@ -1,6 +1,7 @@
 """Temas sueltos en la carpeta del artista (Música/<Inglés|Español>/<Artista>/tema.mp3):
 busca en MusicBrainz a qué álbum pertenece cada tema y lo COPIA a <Artista>/<Álbum>/.
 Nunca mueve ni borra. Estructura esperada: Música/Idioma/Artista/Álbum/Tema."""
+import json
 import re
 
 import organizar
@@ -55,6 +56,25 @@ def album_de(artista, titulo):
     return mejor[1] if mejor else None
 
 
+def album_disco(cloud, carpeta, titulo, cache):
+    """Discografía del artista (la arma el agente 3D en <Artista>/discografia.json): busca el tema en la lista
+    de temas de cada disco y prefiere el álbum de estudio más antiguo."""
+    if carpeta not in cache:
+        try:
+            cache[carpeta] = json.loads(cloud.get(f"{carpeta}/discografia.json")) if cloud.exists(f"{carpeta}/discografia.json") else {}
+        except Exception:
+            cache[carpeta] = {}
+    mejor = None
+    for a in (cache[carpeta] or {}).get("albumes", []):
+        if a.get("tipo") not in (None, "Album", "Álbum", "album"):
+            continue
+        if any(src.similar(t, titulo) for t in a.get("temas", [])):
+            clave = (a.get("año") or 9999)
+            if mejor is None or clave < mejor[0]:
+                mejor = (clave, a.get("titulo"))
+    return mejor[1] if mejor else None
+
+
 def _variantes(t):
     v = [t]
     a = re.sub(r"\s*[\(\[].*?[\)\]]", "", t)
@@ -87,6 +107,7 @@ def procesar(cloud, albums, root, state, dry):
     """Devuelve [(carpeta artista, álbum, n copiados)]. Registra en state['sueltos']."""
     reg = state.setdefault("sueltos", {})
     acciones = []
+    cache_disco = {}
     for path, files in albums:
         parts = [p for p in path[len(root):].split("/") if p]
         if len(parts) != 2 or not es_idioma(parts[0]):
@@ -105,6 +126,10 @@ def procesar(cloud, albums, root, state, dry):
             t = _titulo(f, artista)
             alb = None
             for tv in _variantes(t):
+                alb = album_disco(cloud, path, tv, cache_disco)
+                if alb:
+                    break
+            for tv in ([] if alb else _variantes(t)):
                 alb = album_de(artista, tv)
                 if alb:
                     break

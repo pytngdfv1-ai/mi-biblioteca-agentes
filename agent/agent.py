@@ -317,14 +317,17 @@ def _extras(cloud, path, files, root, artist, album, mb, imgs_caa, st, dry, res)
         log("  extras fallaron:", e)
 
 
-def build_index(cloud, albums, root):
-    """indice.json: todos los discos con año, idioma, tipo y estado (la app lo usa para la línea de tiempo)."""
+def build_index(cloud, albums, root, state=None):
+    """indice.json: todos los discos con año, idioma, tipo y estado (la app lo usa para Pendientes y Discografías)."""
     items = []
+    copiados = {(f"{sp}/{alb}", f) for sp, r in ((state or {}).get("sueltos") or {}).items() for f, alb in (r.get("hechos") or {}).items()}
     for path, files in albums:
         artist, album = names(path, root)
         j = ficha._leer(cloud, f"{path}/album.json") if "album.json" in files else {}
         parts = [x for x in path[len(root):].split("/") if x]
         audio = [f for f in files if f.lower().endswith(organizar.AUDIO)]
+        # Disco armado solo con temas sueltos: es un disco PARCIAL (le faltan temas a propósito), no un pendiente.
+        parcial = bool(audio) and all((path, f) in copiados for f in audio)
         items.append({
             "ruta": path[len(root):],
             "artista": j.get("artista") or artist,
@@ -335,8 +338,9 @@ def build_index(cloud, albums, root):
             "temas": len(j.get("temas") or []) or len(audio),
             "portada": any(FRONT.match(f) for f in files),
             "contraportada": any(BACK.match(f) for f in files),
-            "completo": (j.get("completitud") or {}).get("completo"),
-            "falta": (j.get("completitud") or {}).get("falta") or [],
+            "completo": True if parcial else (j.get("completitud") or {}).get("completo"),
+            "falta": [] if parcial else ((j.get("completitud") or {}).get("falta") or []),
+            "parcial": parcial,
         })
     return items
 
@@ -500,7 +504,7 @@ def run_cloud(cfg, maxn, dry):
     hist.append({"fecha": today, "total": report["total"], "procesados": report["procesados"], "acciones": notas})
     cloud.put(hist_path, json.dumps(hist, ensure_ascii=False).encode(), "application/json", overwrite=True)
     try:
-        idx = {"actualizado": today, "albums": build_index(cloud, albums, root)}
+        idx = {"actualizado": today, "albums": build_index(cloud, albums, root, state)}
         _version(cloud)
         for e_ in idx["albums"]:
             if e_.get("falta"):
