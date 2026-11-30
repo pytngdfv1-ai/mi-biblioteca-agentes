@@ -9,7 +9,7 @@ import extras
 import organizar
 
 ESQUEMA = 2
-FV = "1.93"   # versión de las reglas de completitud (al cambiar, se recalcula una vez)
+FV = "1.94"   # versión de las reglas de completitud (al cambiar, se recalcula una vez)
 AGENT_KEYS = {"fv", "visual", "esquema", "temas", "archivos", "completitud", "revisado", "tipo", "idioma", "formatos_audio"}
 VACIO = (None, "", [], {}, 0)   # año 0 = dato basura de MusicBrainz: cuenta como vacío
 
@@ -88,11 +88,15 @@ def construir(cloud, path, root, artist, album, mb, suelto=False):
         falta.append("portada")
     if not archivos["contraportada"] and not sueltos:
         falta.append("contraportada")
-    instr = {str(x).lower() for x in (n.get("instrumentales") or [])}
-    todo_instr = bool(n.get("temas")) and all(
-        "instrumental" in str(t.get("titulo", "")).lower() or "karaoke" in str(t.get("titulo", "")).lower()
-        or str(t.get("titulo", "")).lower() in instr for t in n["temas"])
-    if audio and not todo_instr and archivos["letras"]["sincronizadas"] + archivos["letras"]["texto"] == 0:
+    # Instrumentales (título, o marcados por el usuario en album.json): no necesitan letra.
+    instr = {str(x).lower() for x in (_leer(cloud, f"{path}/album.json").get("instrumentales") or [])}
+    stems_l = {x.rsplit(".", 1)[0].lower() for x in lnames if x.lower().endswith((".lrc", ".txt"))}
+    con_letra = [t for t in temas if t["archivo"].rsplit(".", 1)[0].lower() in stems_l]
+    necesitan = [t for t in temas if "instrumental" not in t["titulo"].lower() and "karaoke" not in t["titulo"].lower()
+                 and t["titulo"].lower() not in instr]
+    archivos["letras"]["faltan"] = [t["titulo"] for t in necesitan if t not in con_letra]
+    archivos["letras"]["instrumentales"] = len(temas) - len(necesitan)
+    if audio and necesitan and not any(t in con_letra for t in necesitan) and archivos["letras"]["sincronizadas"] + archivos["letras"]["texto"] == 0:
         falta.append("letras")
     n["completitud"] = {"completo": not falta, "falta": falta}
     n["fv"] = FV
@@ -100,13 +104,13 @@ def construir(cloud, path, root, artist, album, mb, suelto=False):
     return n
 
 
-def actualizar(cloud, path, root, artist, album, mb, dry, log, visual=None, suelto=False, corregir=None):
+def actualizar(cloud, path, root, artist, album, mb, dry, log, visual=None, suelto=False, corregir=None, force=False):
     """Escribe o completa album.json. Devuelve True si cambió."""
     if dry:
         return False
     ruta = f"{path}/album.json"
     viejo = _leer(cloud, ruta)
-    if viejo.get("esquema") == ESQUEMA and viejo.get("fv") == FV and viejo.get("revisado", "") >= datetime.now(timezone.utc).strftime("%Y-%m-%d")[:8] + "00" and not mb and not corregir:
+    if viejo.get("esquema") == ESQUEMA and viejo.get("fv") == FV and viejo.get("revisado", "") >= datetime.now(timezone.utc).strftime("%Y-%m-%d")[:8] + "00" and not mb and not corregir and not force:
         return False
     nuevo = construir(cloud, path, root, artist, album, mb, suelto=suelto)
     if visual:
@@ -128,3 +132,19 @@ def actualizar(cloud, path, root, artist, album, mb, dry, log, visual=None, suel
     except Exception as e:
         log(f"  ficha falló {path}: {e}")
         return False
+
+
+def refrescar_letras(cloud, root, indice_prev, log=print):
+    """Revisa a diario los discos marcados con «letras» pendientes: recalcula su completitud (instrumentales, letras nuevas)."""
+    n = 0
+    for it in indice_prev or []:
+        if "letras" not in (it.get("falta") or []) or it.get("parcial"):
+            continue
+        path = f"{root}{it['ruta']}"
+        try:
+            if actualizar(cloud, path, root, it.get("artista", ""), it.get("titulo", ""), None, False, log,
+                          suelto=it.get("tipo") == "temas sueltos", force=True):
+                n += 1
+        except Exception as e:
+            log("  refrescar falló", path, e)
+    return n
