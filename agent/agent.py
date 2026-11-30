@@ -9,6 +9,7 @@ import time
 
 import clouds
 import dudas
+import nombres
 import extras
 import ficha
 import visual
@@ -489,6 +490,7 @@ def run_cloud(cfg, maxn, dry):
     if state.get("duplicados"):
         cloud.put(f"{AG}/duplicados.md", organizar.informe(state), "text/markdown", overwrite=True)
     try:
+        print("Nombres con artista:", nombres.detectar(cloud, albums, root, state))
         print(f"Dudas publicadas: {dudas.publicar(cloud, state, root, today)}")
     except Exception as e:
         print("dudas.publicar:", e)
