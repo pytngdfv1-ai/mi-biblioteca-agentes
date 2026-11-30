@@ -2,6 +2,8 @@
 que el usuario deja desde la app (respuestas.json). Nunca borra datos: solo escribe campos de album.json."""
 import json
 
+import nombres
+
 AG = "_agente"
 CAMPOS = ("año", "sello", "generos", "pais", "titulo", "artista")
 
@@ -22,6 +24,15 @@ def publicar(cloud, st, root, today):
                 "pregunta": f"¿Qué {campo} es el correcto para {d.get('artista', '')} – {d.get('album', '')}?",
                 "opciones": [{"fuente": f, "valor": v} for f, v in c.get("valores", [])],
             })
+    for path, pares in sorted((st.get("nombres") or {}).items()):
+        partes = path[len(root):].strip("/").split("/")
+        ej = "; ".join(f"{a} → {b}" for a, b in pares[:3])
+        items.append({
+            "id": f"{path}|nombres", "agente": "nombres", "ruta": "/".join(partes),
+            "artista": partes[-2] if len(partes) >= 2 else "", "album": partes[-1], "campo": "nombres",
+            "pregunta": f"¿Quitar el nombre del artista de {len(pares)} tema(s)?",
+            "opciones": [{"fuente": "Renombrar", "valor": ej}],
+        })
     cloud.put(f"{AG}/dudas.json", json.dumps({"fecha": today, "items": items}, ensure_ascii=False).encode(), "application/json", overwrite=True)
     return len(items)
 
@@ -44,7 +55,10 @@ def aplicar(cloud, st, root, log=print):
         path, campo = _id.rsplit("|", 1)
         accion, valor = r.get("accion"), r.get("valor")
         try:
-            if accion in ("aceptar", "manual") and campo in CAMPOS and valor not in (None, ""):
+            if campo == "nombres":
+                if accion in ("aceptar", "manual"):
+                    log(f"  renombrados {nombres.aplicar(cloud, st, path, log)} temas en {path}")
+            elif accion in ("aceptar", "manual") and campo in CAMPOS and valor not in (None, ""):
                 aj = f"{path}/album.json"
                 j = json.loads(cloud.get(aj)) if cloud.exists(aj) else {}
                 if campo == "generos" and isinstance(valor, str):
