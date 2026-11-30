@@ -319,6 +319,15 @@ def _extras(cloud, path, files, root, artist, album, mb, imgs_caa, st, dry, res)
         log("  extras fallaron:", e)
 
 
+def AgentFiles_read(cloud):
+    """indice.json anterior (lista de discos)."""
+    try:
+        p = f"{AG}/indice.json"
+        return (json.loads(cloud.get(p)).get("albums") or []) if cloud.exists(p) else []
+    except Exception:
+        return []
+
+
 def build_index(cloud, albums, root, state=None):
     """indice.json: todos los discos con año, idioma, tipo y estado (la app lo usa para Pendientes y Discografías)."""
     items = []
@@ -489,6 +498,11 @@ def run_cloud(cfg, maxn, dry):
         md.append("")
     if state.get("duplicados"):
         cloud.put(f"{AG}/duplicados.md", organizar.informe(state), "text/markdown", overwrite=True)
+    try:
+        prev = AgentFiles_read(cloud)
+        print("Letras pendientes revisadas:", ficha.refrescar_letras(cloud, root, prev))
+    except Exception as e:
+        print("refrescar_letras:", e)
     try:
         print("Nombres con artista:", nombres.detectar(cloud, albums, root, state))
         print(f"Dudas publicadas: {dudas.publicar(cloud, state, root, today)}")
