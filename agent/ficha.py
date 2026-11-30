@@ -9,7 +9,7 @@ import extras
 import organizar
 
 ESQUEMA = 2
-FV = "1.92"   # versión de las reglas de completitud (al cambiar, se recalcula una vez)
+FV = "1.93"   # versión de las reglas de completitud (al cambiar, se recalcula una vez)
 AGENT_KEYS = {"fv", "visual", "esquema", "temas", "archivos", "completitud", "revisado", "tipo", "idioma", "formatos_audio"}
 VACIO = (None, "", [], {}, 0)   # año 0 = dato basura de MusicBrainz: cuenta como vacío
 
@@ -88,7 +88,11 @@ def construir(cloud, path, root, artist, album, mb, suelto=False):
         falta.append("portada")
     if not archivos["contraportada"] and not sueltos:
         falta.append("contraportada")
-    if audio and archivos["letras"]["sincronizadas"] + archivos["letras"]["texto"] == 0:
+    instr = {str(x).lower() for x in (n.get("instrumentales") or [])}
+    todo_instr = bool(n.get("temas")) and all(
+        "instrumental" in str(t.get("titulo", "")).lower() or "karaoke" in str(t.get("titulo", "")).lower()
+        or str(t.get("titulo", "")).lower() in instr for t in n["temas"])
+    if audio and not todo_instr and archivos["letras"]["sincronizadas"] + archivos["letras"]["texto"] == 0:
         falta.append("letras")
     n["completitud"] = {"completo": not falta, "falta": falta}
     n["fv"] = FV
