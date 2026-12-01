@@ -505,6 +505,7 @@ def run_cloud(cfg, maxn, dry):
         print("refrescar_letras:", e)
     try:
         print("Nombres con artista:", nombres.detectar(cloud, albums, root, state))
+        print("Numeración propuesta:", nombres.detectar_numeracion(cloud, albums, root, state))
         print(f"Dudas publicadas: {dudas.publicar(cloud, state, root, today)}")
     except Exception as e:
         print("dudas.publicar:", e)
