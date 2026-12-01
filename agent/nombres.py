@@ -2,6 +2,7 @@
 El agente solo PROPONE (dudas.json, campo «nombres»); renombra cuando el usuario acepta desde la app."""
 import difflib
 import json
+import os
 import re
 
 import organizar
@@ -80,8 +81,11 @@ def detectar_numeracion(cloud, albums, root, state):
                 cache[carpeta] = json.loads(cloud.get(f"{carpeta}/discografia.json")) if cloud.exists(f"{carpeta}/discografia.json") else {}
             except Exception:
                 cache[carpeta] = {}
-        disco = next((a for a in (cache[carpeta] or {}).get("albumes", [])
-                      if a.get("tipo") in (None, "Album", "Álbum", "album") and a.get("temas") and _sim(a.get("titulo", ""), parts[-1])), None)
+        cand = [a for a in (cache[carpeta] or {}).get("albumes", [])
+                if a.get("tipo") in (None, "Album", "Álbum", "album") and a.get("temas") and _sim(a.get("titulo", ""), parts[-1])]
+        if len(cand) != 1 or path in (state.get("orden_manual_hecho") or {}):
+            continue   # sin disco único en la discografía: no se adivina
+        disco = cand[0]
         audio = sorted(f for f in files if f.lower().endswith(organizar.AUDIO))
         if not disco or not audio or len(audio) != len(disco["temas"]):
             continue
@@ -108,28 +112,105 @@ def detectar_numeracion(cloud, albums, root, state):
     return len(props)
 
 
-def aplicar(cloud, state, path, log=print, clave="nombres"):
-    """Renombra (copia con el nombre nuevo, verifica tamaño y borra el viejo) los temas propuestos y sus .lrc/.txt."""
-    pares = (state.get(clave) or {}).get(path) or []
-    hechos = 0
-    try:
-        existentes = [n for n, d in cloud.list(path) if not d]
-    except Exception:
-        return 0
+def renombrar(cloud, path, pares, log=print):
+    """pares [[viejo, nuevo]] (audio). Renombra en dos fases (sin choques entre nombres) y acompaña
+    a los .lrc/.txt del mismo tema, tanto junto al audio como en Letras/. Verifica tamaño antes de borrar."""
+    def lista(d):
+        try:
+            return [n for n, es in cloud.list(d) if not es]
+        except Exception:
+            return []
+    carpetas = [path, f"{path}/Letras"]
+    ex = {c: lista(c) for c in carpetas}
+    movs = []   # (carpeta, viejo, nuevo)
     for viejo, nuevo in pares:
-        stem_v, stem_n = viejo.rsplit(".", 1)[0], nuevo.rsplit(".", 1)[0]
-        for f in existentes:
-            if f != viejo and not (f.rsplit(".", 1)[0] == stem_v and f.lower().endswith((".lrc", ".txt"))):
-                continue
-            dst = nuevo if f == viejo else stem_n + "." + f.rsplit(".", 1)[1]
-            try:
-                so = cloud.size(f"{path}/{f}")
-                if so and cloud.copy(f"{path}/{f}", f"{path}/{dst}") and cloud.size(f"{path}/{dst}") == so:
-                    cloud.delete(f"{path}/{f}")
-                    if f == viejo:
-                        hechos += 1
-            except Exception as e:
-                log("  renombrar falló", f, e)
-    if hechos:
-        state.get("albums", {}).pop(path, None)  # se vuelve a procesar con los nombres nuevos
+        sv, sn = viejo.rsplit(".", 1)[0], nuevo.rsplit(".", 1)[0]
+        for c in carpetas:
+            for f in ex[c]:
+                if f == viejo and c == path:
+                    movs.append((c, f, nuevo))
+                elif f.rsplit(".", 1)[0] == sv and f.lower().endswith((".lrc", ".txt")):
+                    movs.append((c, f, sn + "." + f.rsplit(".", 1)[1]))
+    def mover(c, a, b):
+        so = cloud.size(f"{c}/{a}")
+        if so and cloud.copy(f"{c}/{a}", f"{c}/{b}") and cloud.size(f"{c}/{b}") == so:
+            cloud.delete(f"{c}/{a}")
+            return True
+        return False
+    hechos, fase2 = 0, []
+    for i, (c, a, b) in enumerate(movs):
+        if a == b:
+            continue
+        tmp = f"~tmp{i}~" + a
+        try:
+            if mover(c, a, tmp):
+                fase2.append((c, tmp, b, a))
+        except Exception as e:
+            log("  renombrar falló", a, e)
+    for c, tmp, b, a in fase2:
+        try:
+            if mover(c, tmp, b):
+                hechos += a.lower().endswith(organizar.AUDIO)
+            else:
+                mover(c, tmp, a)   # deja el nombre original si algo falla
+        except Exception as e:
+            log("  renombrar falló", b, e)
     return hechos
+
+
+_LIMPIA = re.compile(r"^\s*[\(\[]?\s*\d{1,2}\s*[:.]\s*\d{2}\s*[\)\]]?\s*[-–.]*\s*")
+
+
+def _titulo_archivo(f):
+    base = f.rsplit(".", 1)[0]
+    base = _LIMPIA.sub("", base)
+    base = _NUM.sub("", base, count=1)
+    base = _LIMPIA.sub("", base)
+    return base.strip(" -–.()")
+
+
+def orden_manual(cloud, albums, root, state, log=print):
+    """Orden de temas dado por el usuario (agent/orden_manual.json: {album: [temas en orden]}): renombra a NN-Tema.ext."""
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "orden_manual.json")
+    if not os.path.exists(ruta):
+        return 0
+    datos = json.load(open(ruta, encoding="utf-8"))
+    hecho = state.setdefault("orden_manual_hecho", {})
+    total = 0
+    for path, files in albums:
+        parts = [p for p in path[len(root):].split("/") if p]
+        for alb, temas in datos.items():
+            if len(parts) < 3 or organizar.norm(parts[-1]) != organizar.norm(alb):
+                continue
+            firma = json.dumps([temas, sorted(files)], ensure_ascii=False)
+            if hecho.get(path) == firma:
+                continue
+            audio = [f for f in files if f.lower().endswith(organizar.AUDIO)]
+            pares, usados = [], set()
+            for f in audio:
+                cands = {_titulo_archivo(f), _LIMPIA.sub("", f.rsplit(".", 1)[0]).strip(" -–.()")}
+                i = next((k for k, x in enumerate(temas) if k not in usados and any(_sim(x, t) for t in cands)), None)
+                if i is None:
+                    log(f"  orden manual: no reconozco «{f}» en {path}")
+                    continue
+                usados.add(i)
+                nuevo = f"{i + 1:02d}-{temas[i]}.{f.rsplit('.', 1)[1]}"
+                if nuevo != f:
+                    pares.append([f, nuevo])
+            n = renombrar(cloud, path, pares, log) if len(usados) >= max(1, len(temas) - 3) else 0
+            if len(usados) < max(1, len(temas) - 3):
+                log(f"  orden manual: solo reconozco {len(usados)} de {len(temas)} en {path}")
+            else:
+                state.get("albums", {}).pop(path, None)
+                hecho[path] = "ok"
+            log(f"  orden manual {path}: {n} renombrados")
+            total += n
+    return total
+
+
+def aplicar(cloud, state, path, log=print, clave="nombres"):
+    pares = (state.get(clave) or {}).get(path) or []
+    n = renombrar(cloud, path, pares, log) if pares else 0
+    if n:
+        state.get("albums", {}).pop(path, None)
+    return n
