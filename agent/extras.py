@@ -182,7 +182,8 @@ def libreto_armado(cloud, path, files, dry, log):
 
 def _track_name(fname, artist):
     base = fname.rsplit(".", 1)[0]
-    base = re.sub(r"^\s*\d{1,3}\s*[-.)_]*\s*", "", base)
+    if not (artist and organizar.norm(base).startswith(organizar.norm(artist)) and artist[:1].isdigit()):
+        base = re.sub(r"^\s*\d{1,3}\s*[-.)_]*\s*", "", base)   # no quitar el «2» de «2 Minutos - …»
     if " - " in base and organizar.norm(base.split(" - ", 1)[0]) == organizar.norm(artist):
         base = base.split(" - ", 1)[1]
     return base.strip()

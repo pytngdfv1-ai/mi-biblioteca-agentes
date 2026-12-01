@@ -76,7 +76,7 @@ def aplicar(cloud, st, root, log=print):
         try:
             if campo in ("nombres", "numeracion"):
                 if accion in ("aceptar", "manual"):
-                    log(f"  renombrados {nombres.aplicar(cloud, st, path, log, campo)} temas en {path}")
+                    log(f"  renombrados {nombres.aplicar(cloud, st, path, log, campo, root)} temas en {path}")
             elif accion in ("aceptar", "manual") and campo in CAMPOS and valor not in (None, ""):
                 aj = f"{path}/album.json"
                 j = json.loads(cloud.get(aj)) if cloud.exists(aj) else {}

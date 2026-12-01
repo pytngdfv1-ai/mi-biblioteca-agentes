@@ -206,16 +206,31 @@ def orden_manual(cloud, albums, root, state, log=print):
             else:
                 state.get("albums", {}).pop(path, None)
                 hecho[path] = "ok"
+                if n:
+                    refrescar_ficha(cloud, path, root, log)
             log(f"  orden manual {path}: {n} renombrados")
             total += n
     return total
 
 
-def aplicar(cloud, state, path, log=print, clave="nombres"):
+def refrescar_ficha(cloud, path, root, log=print):
+    """Reescribe los temas de album.json (orden, números y títulos) tras renombrar archivos."""
+    import ficha
+    try:
+        v = ficha._leer(cloud, f"{path}/album.json")
+        parts = [p for p in path[len(root):].split("/") if p]
+        ficha.actualizar(cloud, path, root, v.get("artista") or (parts[-2] if len(parts) > 1 else ""),
+                         v.get("titulo") or parts[-1], None, False, log, suelto=v.get("tipo") == "temas sueltos", force=True)
+    except Exception as e:
+        log("  refrescar_ficha falló", path, e)
+
+
+def aplicar(cloud, state, path, log=print, clave="nombres", root=""):
     pares = (state.get(clave) or {}).get(path) or []
     n = renombrar(cloud, path, pares, log) if pares else 0
     if n:
         state.get("albums", {}).pop(path, None)
+        refrescar_ficha(cloud, path, root, log)
     return n
 
 
@@ -270,4 +285,25 @@ def reenlazar_letras(cloud, albums, root, state, log=print):
         if n:
             state.get("albums", {}).pop(path, None)
     state["relink"] = []
+    return n
+
+
+def refrescar_renombrados(cloud, albums, root, state, log=print):
+    """Una vez: reescribe album.json de los discos ya renombrados (nombres con artista, numeración, orden manual)."""
+    if state.get("fichas_renombradas"):
+        return 0
+    state["fichas_renombradas"] = True
+    ids = set(state.get("orden_manual_hecho") or {})
+    try:
+        rc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "respuestas_claude.json")
+        for r in json.load(open(rc, encoding="utf-8")).get("respuestas", []):
+            if r["id"].endswith(("|nombres", "|numeracion")) and r.get("accion") == "aceptar":
+                ids.add(r["id"].rsplit("|", 1)[0])
+    except Exception:
+        pass
+    n = 0
+    for path, _ in albums:
+        if path in ids:
+            refrescar_ficha(cloud, path, root, log)
+            n += 1
     return n

@@ -43,7 +43,7 @@ def construir(cloud, path, root, artist, album, mb, suelto=False):
     temas = []
     for i, f in enumerate(audio, 1):
         titulo = extras._track_name(f, artist)
-        num = re.match(r"^\s*(\d{1,3})", f)
+        num = re.match(r"^\s*(\d{1,3})\s*[-._)]", f) or (re.match(r"^\s*(\d{2,3})\s", f) if not organizar.norm(f).startswith(organizar.norm(artist)) else None)
         t = mbt.get(organizar.norm(titulo)) or {}
         temas.append({
             "n": int(num.group(1)) if num else i,
