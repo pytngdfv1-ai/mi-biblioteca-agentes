@@ -508,7 +508,8 @@ def run_cloud(cfg, maxn, dry):
         print("Orden manual:", nombres.orden_manual(cloud, albums, root, state))
         print("Fichas refrescadas:", nombres.refrescar_renombrados(cloud, albums, root, state))
         print("Nombres con artista:", nombres.detectar(cloud, albums, root, state))
-        print("Numeración propuesta:", nombres.detectar_numeracion(cloud, albums, root, state))
+        print("Álbumes numerados:", nombres.numerar_auto(cloud, albums, root, state))
+        print("Fichas verificadas y corregidas:", nombres.verificar_fichas(cloud, albums, root, state))
         print(f"Dudas publicadas: {dudas.publicar(cloud, state, root, today)}")
     except Exception as e:
         print("dudas.publicar:", e)
