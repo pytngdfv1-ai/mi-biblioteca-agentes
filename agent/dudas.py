@@ -1,6 +1,7 @@
 """Dudas de los agentes: el agente publica lo que no pudo resolver (dudas.json) y aplica las respuestas
 que el usuario deja desde la app (respuestas.json). Nunca borra datos: solo escribe campos de album.json."""
 import json
+import os
 
 import nombres
 
@@ -49,12 +50,21 @@ def publicar(cloud, st, root, today):
 def aplicar(cloud, st, root, log=print):
     """Lee _agente/respuestas.json: [{id, accion: aceptar|manual|descartar, valor}] y las aplica."""
     ruta = f"{AG}/respuestas.json"
+    resp = []
     try:
-        if not cloud.exists(ruta):
-            return 0
-        resp = json.loads(cloud.get(ruta)).get("respuestas", [])
+        if cloud.exists(ruta):
+            resp = json.loads(cloud.get(ruta)).get("respuestas", [])
     except Exception as e:
         log("respuestas ilegibles:", e)
+    # Correcciones que deja Claude en el repo (agent/respuestas_claude.json): se aplican una sola vez por duda.
+    try:
+        rc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "respuestas_claude.json")
+        if os.path.exists(rc):
+            ya = st.get("dudas_resueltas") or {}
+            resp += [r for r in json.load(open(rc, encoding="utf-8")).get("respuestas", []) if r.get("id") not in ya]
+    except Exception as e:
+        log("respuestas_claude ilegibles:", e)
+    if not resp:
         return 0
     hechas = 0
     for r in resp:
@@ -87,6 +97,6 @@ def aplicar(cloud, st, root, log=print):
             hechas += 1
         except Exception as e:
             log(f"  respuesta falló {_id}: {e}")
-    if hechas:
+    if hechas and cloud.exists(ruta):
         cloud.put(ruta, json.dumps({"respuestas": []}).encode(), "application/json", overwrite=True)
     return hechas
