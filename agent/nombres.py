@@ -307,3 +307,61 @@ def refrescar_renombrados(cloud, albums, root, state, log=print):
             refrescar_ficha(cloud, path, root, log)
             n += 1
     return n
+
+
+MAX_AUTO = 15
+MAX_VERIF = 60
+
+
+def numerar_auto(cloud, albums, root, state, log=print):
+    """Cada corrida numera (NN-Tema) los álbumes completos que coinciden con su disco único de la discografía,
+    hasta MAX_AUTO por corrida, y reescribe su ficha. Los temas sueltos no se numeran."""
+    detectar_numeracion(cloud, albums, root, state)
+    hechos = state.setdefault("numeracion_hecha", {})
+    n = 0
+    for path, pares in sorted((state.get("numeracion") or {}).items()):
+        if n >= MAX_AUTO:
+            break
+        try:
+            if "temas sueltos" in str(ficha_tipo(cloud, path)):
+                continue
+            r = renombrar(cloud, path, pares, log)
+            if r:
+                refrescar_ficha(cloud, path, root, log)
+                state.get("albums", {}).pop(path, None)
+                hechos[path] = len(pares)
+                n += 1
+                log(f"  numerado {path}: {r} temas")
+        except Exception as e:
+            log("  numerar falló", path, e)
+    state["numeracion"] = {}   # nada que confirmar: se hace solo
+    return n
+
+
+def ficha_tipo(cloud, path):
+    import ficha
+    return ficha._leer(cloud, f"{path}/album.json").get("tipo")
+
+
+def verificar_fichas(cloud, albums, root, state, log=print):
+    """Compara la lista de temas de album.json con los archivos reales (MAX_VERIF discos por corrida, rotando)
+    y reescribe las fichas que no coinciden."""
+    import ficha
+    lista = sorted(albums, key=lambda a: a[0])
+    ini = state.get("verif_cursor", 0) % max(1, len(lista))
+    lote = (lista + lista)[ini: ini + MAX_VERIF]
+    state["verif_cursor"] = (ini + MAX_VERIF) % max(1, len(lista))
+    n = 0
+    for path, files in lote:
+        if "album.json" not in files:
+            continue
+        audio = sorted(f for f in files if f.lower().endswith(organizar.AUDIO))
+        try:
+            v = ficha._leer(cloud, f"{path}/album.json")
+            guardado = sorted(t.get("archivo") for t in (v.get("temas") or []))
+            if guardado != audio and v.get("temas") is not None:
+                refrescar_ficha(cloud, path, root, log)
+                n += 1
+        except Exception as e:
+            log("  verificar falló", path, e)
+    return n
