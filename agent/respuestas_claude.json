@@ -1,0 +1,225 @@
+{
+ "respuestas": [
+  {
+   "id": "/Musica/Español/Ataque 77/Ángeles Caídos|año",
+   "accion": "manual",
+   "valor": 2006
+  },
+  {
+   "id": "/Musica/Español/Ataque 77/Ángeles Caídos|generos",
+   "accion": "manual",
+   "valor": "Punk rock, Rock"
+  },
+  {
+   "id": "/Musica/Español/Buitres/Buena Suerte... Hasta Siempre|año",
+   "accion": "manual",
+   "valor": 2001
+  },
+  {
+   "id": "/Musica/Español/Buitres/Buena Suerte... Hasta Siempre|generos",
+   "accion": "manual",
+   "valor": "Rock"
+  },
+  {
+   "id": "/Musica/Español/Café Tacvba/Re|generos",
+   "accion": "manual",
+   "valor": "Rock en español, Alternativo latino"
+  },
+  {
+   "id": "/Musica/Español/Cuatro Pesos de Propina/Muerto Pero Vivo (En Vivo).|año",
+   "accion": "manual",
+   "valor": 2016
+  },
+  {
+   "id": "/Musica/Español/Cuatro Pesos de Propina/Muerto Pero Vivo (En Vivo).|generos",
+   "accion": "manual",
+   "valor": "Rock"
+  },
+  {
+   "id": "/Musica/Español/Fito Páez/Giros|año",
+   "accion": "manual",
+   "valor": 1985
+  },
+  {
+   "id": "/Musica/Español/La Beriso/No Me Olvides|año",
+   "accion": "manual",
+   "valor": 2014
+  },
+  {
+   "id": "/Musica/Español/La Beriso/No Me Olvides|generos",
+   "accion": "manual",
+   "valor": "Rock nacional"
+  },
+  {
+   "id": "/Musica/Español/La Beriso/Sobreviviendo|generos",
+   "accion": "manual",
+   "valor": "Rock nacional"
+  },
+  {
+   "id": "/Musica/Español/La Triple Nelson/Caos Natural|generos",
+   "accion": "manual",
+   "valor": "Rock en español"
+  },
+  {
+   "id": "/Musica/Español/Los Rodríguez/Palabras más, palabras menos|año",
+   "accion": "manual",
+   "valor": 1993
+  },
+  {
+   "id": "/Musica/Español/Los Rodríguez/Palabras más, palabras menos|sello",
+   "accion": "manual",
+   "valor": "DRO / EastWest"
+  },
+  {
+   "id": "/Musica/Español/Once Tiros/Parvadomus|generos",
+   "accion": "manual",
+   "valor": "Rock en español"
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/Obras Cumbres (Parte 2)|año",
+   "accion": "manual",
+   "valor": 2001
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/Obras Cumbres (Parte 2)|generos",
+   "accion": "manual",
+   "valor": "Rock en español"
+  },
+  {
+   "id": "/Musica/Inglés/Eric Clapton/Unplugged|sello",
+   "accion": "manual",
+   "valor": "Reprise"
+  },
+  {
+   "id": "/Musica/Inglés/HIM/Greatest Love Songs Vol. 666|sello",
+   "accion": "manual",
+   "valor": "BMG"
+  },
+  {
+   "id": "/Musica/Inglés/La Ley/Sin Ti|sello",
+   "accion": "manual",
+   "valor": "Warner Music México"
+  },
+  {
+   "id": "/Musica/Inglés/Phil Collins/Face Value|sello",
+   "accion": "manual",
+   "valor": "Virgin"
+  },
+  {
+   "id": "/Musica/Inglés/Phil Collins/The Singles (Expanded)|año",
+   "accion": "manual",
+   "valor": 2016
+  },
+  {
+   "id": "/Musica/Inglés/Starship/Greatest Hits (Ten Years And Change 1979-1991)|sello",
+   "accion": "manual",
+   "valor": "RCA Records"
+  },
+  {
+   "id": "/Musica/Inglés/The Jimi Hendrix Experience/Are You Experienced|sello",
+   "accion": "manual",
+   "valor": "Track Records"
+  },
+  {
+   "id": "/Musica/Inglés/Tracy Chapman/Baby Can I Hold You|sello",
+   "accion": "manual",
+   "valor": "Elektra"
+  },
+  {
+   "id": "/Musica/Español/Babasónicos/Infame|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/El Cuarteto De Nos/Al Cielo No|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/El Cuarteto De Nos/Bo Cartero|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/El Cuarteto De Nos/Canciones de corazon|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Los Romeos/Los Romeos|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/Obras Cumbres (Parte 2)|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Alphaville/Big in Japan|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Guns N’ Roses/Appetite For Destruction (Deluxe Edition) [Explicit]|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/INXS/INXS - Never Tear Us Apart|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Mr. Mister/Mr. Mister - Broken Wings (Single Version)|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Phil Collins/The Singles (Expanded)|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Richard Marx/Repeat Offender|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Sheriff/Sheriff |nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/The Police/Outlandos d'Amour|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/The Police/Reggatta de Blanc|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Tracy Chapman/Baby Can I Hold You|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/Tracy Chapman/Tracy Chapman - Fast Car|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/U2/I Still Haven't Found What I'm Looking For|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/U2/Mysterious Ways|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/U2/Where The Streets Have No Name|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/De Música Ligera/Soda Stereo|nombres",
+   "accion": "descartar"
+  },
+  {
+   "id": "/Musica/Español/Prófugos/Soda Stereo|nombres",
+   "accion": "descartar"
+  },
+  {
+   "id": "/Musica/Español/Remasterizado 2007/Soda Stereo - Nada Personal|nombres",
+   "accion": "descartar"
+  },
+  {
+   "id": "/Musica/Español/Fito Paez/El Amor Después del Amor|numeracion",
+   "accion": "aceptar"
+  }
+ ]
+}
