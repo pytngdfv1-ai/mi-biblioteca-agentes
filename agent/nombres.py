@@ -189,6 +189,9 @@ def orden_manual(cloud, albums, root, state, log=print):
             pares, usados = [], set()
             for f in audio:
                 cands = {_titulo_archivo(f), _LIMPIA.sub("", f.rsplit(".", 1)[0]).strip(" -–.()")}
+                for c0 in list(cands):   # también sin el «Artista - » del nombre
+                    if " - " in c0 and _afin(c0.split(" - ", 1)[0], parts[-2]):
+                        cands.add(c0.split(" - ", 1)[1].strip())
                 i = next((k for k, x in enumerate(temas) if k not in usados and any(_sim(x, t) for t in cands)), None)
                 if i is None:
                     log(f"  orden manual: no reconozco «{f}» en {path}")
