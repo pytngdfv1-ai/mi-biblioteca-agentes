@@ -214,3 +214,57 @@ def aplicar(cloud, state, path, log=print, clave="nombres"):
     if n:
         state.get("albums", {}).pop(path, None)
     return n
+
+
+def _afin(a, b):
+    na, nb = organizar.norm(a), organizar.norm(b)
+    return _sim(a, b) or (len(na) > 3 and len(nb) > 3 and (nb.endswith(na) or na.endswith(nb)))
+
+
+def reenlazar_letras(cloud, albums, root, state, log=print):
+    """Letras/ cuyo nombre ya no coincide con ningún audio (por un renombrado): las renombra al nombre del audio
+    del mismo tema. Se revisa una vez los discos renombrados (state['relink']) y los de la lista inicial de respuestas."""
+    if not state.get("relink_sembrado"):
+        state["relink_sembrado"] = True
+        try:
+            rc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "respuestas_claude.json")
+            for r in json.load(open(rc, encoding="utf-8")).get("respuestas", []):
+                if r["id"].endswith("|nombres") and r.get("accion") == "aceptar":
+                    state.setdefault("relink", []).append(r["id"].rsplit("|", 1)[0])
+        except Exception:
+            pass
+    pend = list(dict.fromkeys(state.get("relink") or []))
+    por_ruta = dict(albums)
+    n = 0
+    for path in pend:
+        files = por_ruta.get(path)
+        if files is None:
+            continue
+        audio = [f for f in files if f.lower().endswith(organizar.AUDIO)]
+        try:
+            letras = [x for x, es in cloud.list(f"{path}/Letras") if not es and x.lower().endswith((".lrc", ".txt"))]
+        except Exception:
+            continue
+        stems = {a.rsplit(".", 1)[0] for a in audio}
+        con = {l.rsplit(".", 1)[0] for l in letras}
+        for l in letras:
+            sl = l.rsplit(".", 1)[0]
+            if sl in stems:
+                continue
+            tl = _titulo_archivo(l)
+            a = next((a for a in audio if a.rsplit(".", 1)[0] not in con and _afin(_titulo_archivo(a), tl)), None)
+            if not a:
+                continue
+            nuevo = a.rsplit(".", 1)[0] + "." + l.rsplit(".", 1)[1]
+            try:
+                so = cloud.size(f"{path}/Letras/{l}")
+                if so and cloud.copy(f"{path}/Letras/{l}", f"{path}/Letras/{nuevo}") and cloud.size(f"{path}/Letras/{nuevo}") == so:
+                    cloud.delete(f"{path}/Letras/{l}")
+                    con.add(nuevo.rsplit(".", 1)[0])
+                    n += 1
+            except Exception as e:
+                log("  reenlazar falló", l, e)
+        if n:
+            state.get("albums", {}).pop(path, None)
+    state["relink"] = []
+    return n
