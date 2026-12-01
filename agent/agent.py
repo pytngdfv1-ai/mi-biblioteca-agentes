@@ -506,6 +506,7 @@ def run_cloud(cfg, maxn, dry):
     try:
         print("Letras reenlazadas:", nombres.reenlazar_letras(cloud, albums, root, state))
         print("Orden manual:", nombres.orden_manual(cloud, albums, root, state))
+        print("Fichas refrescadas:", nombres.refrescar_renombrados(cloud, albums, root, state))
         print("Nombres con artista:", nombres.detectar(cloud, albums, root, state))
         print("Numeración propuesta:", nombres.detectar_numeracion(cloud, albums, root, state))
         print(f"Dudas publicadas: {dudas.publicar(cloud, state, root, today)}")
