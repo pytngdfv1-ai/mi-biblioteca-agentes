@@ -1,0 +1,30 @@
+name: Inspeccionar nube (solo lectura)
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "ls | ver | buscar"
+        required: true
+        default: ls
+      ruta:
+        description: "Ruta relativa (ls/ver) o texto a buscar"
+        required: false
+        default: ""
+jobs:
+  inspeccionar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r agent/requirements.txt
+      - working-directory: agent
+        env:
+          KOOFR_EMAIL: ${{ secrets.KOOFR_EMAIL }}
+          KOOFR_APP_PASSWORD: ${{ secrets.KOOFR_APP_PASSWORD }}
+          KOOFR_FOLDER: ${{ secrets.KOOFR_FOLDER }}
+          CLOUDS: ${{ secrets.CLOUDS }}
+          ACCION: ${{ github.event.inputs.accion }}
+          RUTA: ${{ github.event.inputs.ruta }}
+        run: python inspeccionar.py "$ACCION" "$RUTA"
