@@ -8,6 +8,7 @@ import sys
 import time
 
 import clouds
+import casete
 import dudas
 import nombres
 import extras
@@ -505,6 +506,7 @@ def run_cloud(cfg, maxn, dry):
         print("refrescar_letras:", e)
     try:
         print("Letras reenlazadas:", nombres.reenlazar_letras(cloud, albums, root, state))
+        print("Casetes (Discogs):", casete.completar(cloud, albums, root, state))
         print("Orden manual:", nombres.orden_manual(cloud, albums, root, state))
         print("Fichas refrescadas:", nombres.refrescar_renombrados(cloud, albums, root, state))
         print("Nombres con artista:", nombres.detectar(cloud, albums, root, state))
