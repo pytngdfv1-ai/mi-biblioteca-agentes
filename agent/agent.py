@@ -10,6 +10,7 @@ import time
 import clouds
 import casete
 import dudas
+import prioridad
 import nombres
 import extras
 import ficha
@@ -407,6 +408,12 @@ def run_cloud(cfg, maxn, dry):
         state["v190"] = now().strftime("%Y-%m-%d")
     albums = scan(cloud, root)
     try:
+        prio = prioridad.preparar(cloud, albums, root, state) if not dry else []
+    except Exception as e:
+        print("prioridad:", e)
+        prio = []
+    prio_set = {p for p, _ in prio}
+    try:
         for o, d, a, n in organizar.organizar(cloud, albums, root, state, dry):
             print("Artista:", a, "|", o, "->", d, f"({n} copiados)" + (" [prueba]" if dry else ""))
     except Exception as e:
@@ -434,8 +441,10 @@ def run_cloud(cfg, maxn, dry):
         state["meta2_intentos"] = {}   # si no, el reintento de año/sello/géneros espera 7 días
         state["meta2_next"] = {}
         print("Fuentes nuevas: se reprocesan todos los álbumes una vez.")
-    todo = []
+    todo = list(prio)   # pedidos del usuario: primero, en el orden pedido
     for p, files in albums:
+        if p in prio_set:
+            continue
         if p in state.get("sueltos", {}):
             continue   # carpeta de artista con temas sueltos: no es un álbum
         if os.environ.get("SOLO") and os.environ["SOLO"].lower() not in p.lower():
@@ -489,6 +498,8 @@ def run_cloud(cfg, maxn, dry):
         print(p, r["nota"] or "sin cambios")
     if dry:
         return
+    if prioridad.ULTIMOS:
+        prioridad.terminar(cloud, root, set(prioridad.ULTIMOS))
     md = ["# Pendientes de descarga manual", f"_Actualizado {today}_", ""]
     if not state["pendientes"]:
         md.append("Nada pendiente.")
