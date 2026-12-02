@@ -11,6 +11,7 @@ import clouds
 import casete
 import dudas
 import imagenes_nombre
+import ordenes_texto
 import prioridad
 import nombres
 import extras
@@ -408,6 +409,11 @@ def run_cloud(cfg, maxn, dry):
                 s_["ok"], s_["next"] = False, "2000-01-01"
         state["v190"] = now().strftime("%Y-%m-%d")
     albums = scan(cloud, root)
+    try:
+        if not dry:
+            ordenes_texto.procesar(cloud, root, AgentFiles_read(cloud))
+    except Exception as e:
+        print("ordenes_texto:", e)
     try:
         prio = prioridad.preparar(cloud, albums, root, state) if not dry else []
     except Exception as e:
