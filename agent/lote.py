@@ -1,0 +1,102 @@
+"""Cadena de agentes: cada pasada atiende un lote chico de pedidos de la app (prioridad.json) y, si no hay pedidos,
+revisa un lote de pendientes (los que ya quedaron cubiertos salen de la lista). Si queda trabajo escribe CONTINUAR
+para que el flujo se vuelva a lanzar; si no hay nada, enciende, mira y se apaga."""
+import datetime as dt
+import json
+import os
+import sys
+
+import agent
+import clouds
+import ficha
+import prioridad
+
+LOTE = 5
+RECON = 80
+AG = "_agente"
+
+
+def main():
+    cfg = agent.load_configs()[0]
+    cloud = clouds.make(cfg)
+    root = "/" + cfg.get("folder", "").strip("/") if cfg.get("folder") else ""
+    hoy = agent.now().strftime("%Y-%m-%d")
+    sp = f"{AG}/estado.json"
+    try:
+        state = json.loads(cloud.get(sp)) if cloud.exists(sp) else {}
+    except Exception:
+        state = {}
+    state.setdefault("albums", {})
+    state.setdefault("pendientes", {})
+    cambio, seguir = False, False
+    pedidos = prioridad.leer(cloud, root)
+    if pedidos:
+        lote = pedidos[:LOTE]
+        albums = []
+        for p in lote:
+            try:
+                albums.append((p, [n for n, es in cloud.list(p) if not es]))
+            except Exception:
+                pass
+        prep = prioridad.preparar(cloud, albums, root, state, pedidos=lote)
+        for p, files in prep:
+            pend = []
+            try:
+                r = agent.process(cloud, p, files, root, state, pend, False)
+            except Exception as e:
+                print("Error en", p, e)
+                continue
+            if agent.es_suelto(p, root, files):
+                r["back"] = True
+            done = r["cover"] and r["meta"]
+            retry = 7 if (not done or r.get("datos_falta")) else 30
+            state["albums"][p] = {"ok": done and r["back"] and not r.get("datos_falta"),
+                                  "next": (agent.now() + dt.timedelta(days=retry)).strftime("%Y-%m-%d"),
+                                  "cover": r["cover"], "back": r["back"], "meta": r["meta"], "extras": hoy, "intento": 0}
+            if pend:
+                state["pendientes"][p] = pend
+            else:
+                state["pendientes"].pop(p, None)
+            print(p, r["nota"] or "sin cambios")
+        prioridad.terminar(cloud, root, set(lote))
+        seguir = len(pedidos) > LOTE
+        cambio = True
+    elif state.get("recon_fin") != hoy:
+        prev = agent.AgentFiles_read(cloud)
+        n, vuelta = ficha.refrescar_pendientes(cloud, root, prev, state, cap=RECON)
+        print(f"Pendientes revisados: {n} cambiados")
+        if n:
+            cambio = True
+        if vuelta:
+            state["recon_fin"] = hoy
+        else:
+            seguir = True
+        # índice al día para los discos cambiados
+        if n:
+            idx = {it["ruta"]: it for it in prev}
+            for it in prev:
+                try:
+                    v = ficha._leer(cloud, f"{root}{it['ruta']}/album.json")
+                    c = v.get("completitud") or {}
+                    if c:
+                        it["falta"], it["completo"] = c.get("falta") or [], c.get("completo")
+                except Exception:
+                    pass
+            ip = f"{AG}/indice.json"
+            try:
+                base = json.loads(cloud.get(ip))
+                base["albums"] = prev
+                cloud.put(ip, json.dumps(base, ensure_ascii=False).encode(), "application/json", overwrite=True)
+            except Exception as e:
+                print("índice:", e)
+    else:
+        print("Nada que hacer.")
+    if cambio or True:
+        cloud.put(sp, json.dumps(state, ensure_ascii=False).encode(), "application/json", overwrite=True)
+    if seguir:
+        open("/tmp/continuar", "w").write("1")
+        print("Queda trabajo: continúa la cadena.")
+
+
+if __name__ == "__main__":
+    main()

@@ -26,10 +26,10 @@ def leer(cloud, root):
     return out
 
 
-def preparar(cloud, albums, root, state, log=print):
+def preparar(cloud, albums, root, state, log=print, pedidos=None):
     """Renombra (sin artista en el nombre, numeración según discografía), refresca la ficha y deja el álbum
     listo para reprocesarse. Devuelve [(ruta, archivos)] en el orden pedido."""
-    pedidos = leer(cloud, root)
+    pedidos = pedidos if pedidos is not None else leer(cloud, root)
     ULTIMOS[:] = pedidos
     if not pedidos:
         return []
