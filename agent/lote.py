@@ -9,6 +9,7 @@ import sys
 import agent
 import clouds
 import ficha
+import nombres
 import prioridad
 
 LOTE = 5
@@ -89,6 +90,17 @@ def main():
                 cloud.put(ip, json.dumps(base, ensure_ascii=False).encode(), "application/json", overwrite=True)
             except Exception as e:
                 print("índice:", e)
+    elif state.get("num_fin") != hoy:
+        # Orden y numeración de temas según la discografía (hasta 15 álbumes por paso) y fichas al día.
+        albums = agent.scan(cloud, root)
+        n = nombres.numerar_auto(cloud, albums, root, state)
+        v = nombres.verificar_fichas(cloud, albums, root, state)
+        print(f"Álbumes numerados: {n} · fichas corregidas: {v}")
+        cambio = True
+        if n:
+            seguir = True
+        else:
+            state["num_fin"] = hoy
     else:
         print("Nada que hacer.")
     if cambio or True:
