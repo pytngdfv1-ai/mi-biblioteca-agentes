@@ -10,6 +10,7 @@ import agent
 import clouds
 import ficha
 import nombres
+import ordenes_texto
 import prioridad
 
 LOTE = 5
@@ -30,6 +31,10 @@ def main():
     state.setdefault("albums", {})
     state.setdefault("pendientes", {})
     cambio, seguir = False, False
+    try:
+        ordenes_texto.procesar(cloud, root, agent.AgentFiles_read(cloud))
+    except Exception as e:
+        print("ordenes_texto:", e)
     pedidos = prioridad.leer(cloud, root)
     if pedidos:
         lote = pedidos[:LOTE]
