@@ -1,0 +1,46 @@
+name: Cadena de agentes (lotes)
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # cada 30 min: si no hay nada, enciende, mira y se apaga
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Paso de la cadena"
+        default: "1"
+
+concurrency:
+  group: agente-nube
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  lote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KOOFR_EMAIL: ${{ secrets.KOOFR_EMAIL }}
+      KOOFR_APP_PASSWORD: ${{ secrets.KOOFR_APP_PASSWORD }}
+      KOOFR_FOLDER: ${{ secrets.KOOFR_FOLDER }}
+      DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+      CLOUDS: ${{ secrets.CLOUDS }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r agent/requirements.txt
+      - name: Lote
+        working-directory: agent
+        run: python lote.py
+      - name: Continuar la cadena (tope de 12 pasos)
+        env:
+          PASO: ${{ github.event.inputs.n || '1' }}
+        run: |
+          if [ -f /tmp/continuar ] && [ "$PASO" -lt 12 ]; then
+            gh workflow run lote.yml -R "$GITHUB_REPOSITORY" -f n=$((PASO+1))
+          fi

@@ -10,6 +10,7 @@ import time
 import clouds
 import casete
 import dudas
+import imagenes_nombre
 import prioridad
 import nombres
 import extras
@@ -23,8 +24,7 @@ import sources as src
 
 AUDIO = (".flac", ".mp3", ".m4a", ".ogg", ".opus", ".wav", ".aac")
 IMG = (".jpg", ".jpeg", ".png", ".webp")
-FRONT = re.compile(r"^(cover|folder|front|album|artwork|portada|car[aá]tula)(\s*\d+)?\.", re.I)
-BACK = re.compile(r"^(back|contraportada|contra\s*portada|trasera)(\s*\d+)?\.", re.I)
+from imagenes_nombre import FRONT, BACK
 AG = "_agente"
 MAX_DEPTH = 6
 
@@ -133,7 +133,8 @@ def process(cloud, path, files, root, st, pend, dry):
         artist = _artista_real(cloud, path, root, files, artist, album, st)
     imgs = [f for f in files if f.lower().endswith(IMG)]
     has_front = any(FRONT.match(f) for f in imgs)
-    has_back = any(BACK.match(f) for f in imgs)
+    has_back = any(BACK.match(f) for f in imgs) or imagenes_nombre.trasera_por_roles(cloud, path)
+    solo_un_tema = sum(1 for f in files if f.lower().endswith(organizar.AUDIO)) <= 2   # single: sin trasera
     has_meta = "album.json" in files
     if has_front and has_back and has_meta:
         res.update(cover=True, back=True, meta=True, nota=["completo"])
@@ -195,7 +196,7 @@ def process(cloud, path, files, root, st, pend, dry):
             pend.append((f"{artist} – {album}", "Portada", url))
 
     # --- contraportada ---
-    if has_back:
+    if has_back or solo_un_tema:
         res["back"] = True
     else:
         url = imgs_caa.get("back")
@@ -512,7 +513,7 @@ def run_cloud(cfg, maxn, dry):
         cloud.put(f"{AG}/duplicados.md", organizar.informe(state), "text/markdown", overwrite=True)
     try:
         prev = AgentFiles_read(cloud)
-        print("Letras pendientes revisadas:", ficha.refrescar_letras(cloud, root, prev))
+        print("Pendientes revisados (cambiados, vuelta completa):", ficha.refrescar_pendientes(cloud, root, prev, state, cap=200))
     except Exception as e:
         print("refrescar_letras:", e)
     try:

@@ -6,10 +6,11 @@ import re
 from datetime import datetime, timezone
 
 import extras
+import imagenes_nombre
 import organizar
 
 ESQUEMA = 2
-FV = "1.94"   # versión de las reglas de completitud (al cambiar, se recalcula una vez)
+FV = "1.95"   # versión de las reglas de completitud (al cambiar, se recalcula una vez)
 AGENT_KEYS = {"fv", "visual", "esquema", "temas", "archivos", "completitud", "revisado", "tipo", "idioma", "formatos_audio"}
 VACIO = (None, "", [], {}, 0)   # año 0 = dato basura de MusicBrainz: cuenta como vacío
 
@@ -86,7 +87,8 @@ def construir(cloud, path, root, artist, album, mb, suelto=False):
             falta.append(k)
     if not archivos["portada"] and not archivos["portada_hd"] and not sueltos:
         falta.append("portada")
-    if not archivos["contraportada"] and not sueltos:
+    # Un single (hasta 2 temas) o una carpeta de temas sueltos no necesita contraportada.
+    if not archivos["contraportada"] and not sueltos and len(audio) > 2 and not imagenes_nombre.trasera_por_roles(cloud, path):
         falta.append("contraportada")
     # Instrumentales (título, o marcados por el usuario en album.json): no necesitan letra.
     instr = {str(x).lower() for x in (_leer(cloud, f"{path}/album.json").get("instrumentales") or [])}
@@ -134,12 +136,18 @@ def actualizar(cloud, path, root, artist, album, mb, dry, log, visual=None, suel
         return False
 
 
-def refrescar_letras(cloud, root, indice_prev, log=print):
-    """Revisa a diario los discos marcados con «letras» pendientes: recalcula su completitud (instrumentales, letras nuevas)."""
+def refrescar_pendientes(cloud, root, indice_prev, state, log=print, cap=80):
+    """Recalcula la completitud de los discos con algún faltante (año, sello, géneros, letras, portadas): si ya está
+    cubierto (por ejemplo con Gemini) sale de Pendientes. Rota por `cap` discos por pasada; devuelve (cambiados, vuelta_completa)."""
+    cand = [it for it in (indice_prev or []) if (it.get("falta") or []) and not it.get("parcial")]
+    cand.sort(key=lambda it: it.get("ruta", ""))
+    if not cand:
+        return 0, True
+    ini = state.get("recon_cursor", 0) % len(cand)
+    lote = (cand + cand)[ini: ini + cap]
+    state["recon_cursor"] = (ini + cap) % len(cand)
     n = 0
-    for it in indice_prev or []:
-        if "letras" not in (it.get("falta") or []) or it.get("parcial"):
-            continue
+    for it in lote:
         path = f"{root}{it['ruta']}"
         try:
             if actualizar(cloud, path, root, it.get("artista", ""), it.get("titulo", ""), None, False, log,
@@ -147,4 +155,7 @@ def refrescar_letras(cloud, root, indice_prev, log=print):
                 n += 1
         except Exception as e:
             log("  refrescar falló", path, e)
-    return n
+    return n, ini + cap >= len(cand)
+
+
+refrescar_letras = lambda cloud, root, indice_prev, log=print: refrescar_pendientes(cloud, root, indice_prev, {}, log)[0]

@@ -20,8 +20,7 @@ except Exception:  # sin Pillow no hay extras de imagen
 
 LITE_PREFIX = "Libreto liviano - "
 IMG = (".jpg", ".jpeg", ".png", ".webp")
-FRONT = re.compile(r"^(cover|folder|front|album|artwork|portada|car[aá]tula)(\s*\d+|\s*hd)?\.", re.I)
-BACK = re.compile(r"^(back|contraportada|contra\s*portada|trasera)(\s*\d+)?\.", re.I)
+from imagenes_nombre import FRONT, BACK
 UA = {"User-Agent": "MiBiblioteca-Agente/1.0 (https://github.com/pytngdfv1-ai/vinyl-solutions)"}
 
 
