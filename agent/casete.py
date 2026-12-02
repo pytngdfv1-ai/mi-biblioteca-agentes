@@ -58,7 +58,11 @@ def completar(cloud, albums, root, state, log=print):
     reg = state.setdefault("casete", {})
     hoy = time.time()
     n = lookups = 0
-    for path, files in sorted(albums, key=lambda a: (min([reg.get(f"{a[0]}|{c}", 0) for _, c in FORMATOS]), a[0])):
+    def _es_manual(path):
+        p = [x for x in path[len(root):].split("/") if x]
+        return len(p) >= 2 and any(k.startswith(f"{p[-2]}|{p[-1]}".lower()) for k in manual)
+
+    for path, files in sorted(albums, key=lambda a: (not _es_manual(a[0]), min([reg.get(f"{a[0]}|{c}", 0) for _, c in FORMATOS]), a[0])):
         if lookups >= MAX_POR_CORRIDA:
             break
         parts = [p for p in path[len(root):].split("/") if p]
