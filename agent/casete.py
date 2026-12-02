@@ -1,5 +1,7 @@
-"""Casete: busca en Discogs la edición en casete de cada álbum y guarda sus imágenes (carátula, interior, etiqueta…)
-en <álbum>/Casete/01.jpg, 02.jpg… junto con info.json. Si no está seguro, no baja nada."""
+"""Discogs: busca las ediciones en casete, vinilo y CD de cada álbum y guarda TODAS sus imágenes (frente, contratapa,
+interior, etiqueta…) en <álbum>/Casete|Vinilo|CD/01.jpg, 02.jpg… con info.json. Discogs no dice cuál es cada una:
+el usuario las clasifica en la app (roles.json). Si no está seguro de la edición, no baja nada."""
+FORMATOS = [("Cassette", "Casete"), ("Vinyl", "Vinilo"), ("CD", "CD")]
 import json
 import os
 import time
@@ -24,14 +26,14 @@ def _hdr():
     return {"Authorization": f"Discogs token={tok}"} if tok else None
 
 
-def buscar(artista, album, manual):
+def buscar(artista, album, manual, formato="Cassette", clave="Casete"):
     h = _hdr()
     if not h:
         return None
-    rid = manual.get(f"{artista}|{album}".lower())
+    rid = manual.get(f"{artista}|{album}|{clave}".lower()) or (manual.get(f"{artista}|{album}".lower()) if formato == "Cassette" else None)
     if rid is None:
         d = src._json("https://api.discogs.com/database/search",
-                      {"artist": artista, "release_title": album, "type": "release", "format": "Cassette", "per_page": 5}, headers=h)
+                      {"artist": artista, "release_title": album, "type": "release", "format": formato, "per_page": 5}, headers=h)
         for r in (d or {}).get("results", []):
             t = r.get("title", "")
             if " - " in t:
@@ -56,38 +58,42 @@ def completar(cloud, albums, root, state, log=print):
     reg = state.setdefault("casete", {})
     hoy = time.time()
     n = lookups = 0
-    for path, files in sorted(albums, key=lambda a: (a[0] not in {k for k in reg}, a[0])):
+    for path, files in sorted(albums, key=lambda a: (min([reg.get(f"{a[0]}|{c}", 0) for _, c in FORMATOS]), a[0])):
         if lookups >= MAX_POR_CORRIDA:
             break
         parts = [p for p in path[len(root):].split("/") if p]
         audio = [f for f in files if f.lower().endswith(organizar.AUDIO)]
         if len(parts) < 3 or len(audio) < 4:
             continue
-        ult = reg.get(path)
-        if ult and (hoy - ult) < REINTENTO_DIAS * 86400:
-            continue
-        lookups += 1
-        reg[path] = hoy
-        try:
-            if any(not es for _, es in (cloud.list(f"{path}/Casete") or [])):
+        for formato, carpeta in FORMATOS:
+            if lookups >= MAX_POR_CORRIDA:
+                break
+            k = f"{path}|{carpeta}"
+            ult = reg.get(k) or (reg.get(path) if carpeta == "Casete" else None)
+            if ult and (hoy - ult) < REINTENTO_DIAS * 86400:
                 continue
-        except Exception:
-            pass
-        r = buscar(parts[-2], parts[-1], manual)
-        if not r:
-            continue
-        guardadas = 0
-        for i, u in enumerate(r["imagenes"], 1):
+            lookups += 1
+            reg[k] = hoy
             try:
-                got = src.S.get(u, headers=h, timeout=40)
-                if got.status_code == 200 and len(got.content) > 4000:
-                    guardadas += bool(cloud.put(f"{path}/Casete/{i:02d}.jpg", got.content, "image/jpeg"))
-            except Exception as e:
-                log("  casete: imagen falló", u, e)
-            time.sleep(1)
-        if guardadas:
-            cloud.put(f"{path}/Casete/info.json", json.dumps({"fuente": "Discogs", "release": r["release"], "pagina": r["pagina"],
-                      "imagenes": guardadas}, ensure_ascii=False).encode(), "application/json", overwrite=True)
-            n += 1
-            log(f"  casete {path}: {guardadas} imágenes ({r['pagina']})")
+                if any(not es for _, es in (cloud.list(f"{path}/{carpeta}") or [])):
+                    continue
+            except Exception:
+                pass
+            r = buscar(parts[-2], parts[-1], manual, formato, carpeta)
+            if not r:
+                continue
+            guardadas = 0
+            for i, u in enumerate(r["imagenes"], 1):
+                try:
+                    got = src.S.get(u, headers=h, timeout=40)
+                    if got.status_code == 200 and len(got.content) > 4000:
+                        guardadas += bool(cloud.put(f"{path}/{carpeta}/{i:02d}.jpg", got.content, "image/jpeg"))
+                except Exception as e:
+                    log("  discogs: imagen falló", u, e)
+                time.sleep(1)
+            if guardadas:
+                cloud.put(f"{path}/{carpeta}/info.json", json.dumps({"fuente": "Discogs", "formato": formato, "release": r["release"],
+                          "pagina": r["pagina"], "imagenes": guardadas}, ensure_ascii=False).encode(), "application/json", overwrite=True)
+                n += 1
+                log(f"  {carpeta} {path}: {guardadas} imágenes ({r['pagina']})")
     return n
