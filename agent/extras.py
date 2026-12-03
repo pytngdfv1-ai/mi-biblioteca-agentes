@@ -188,6 +188,33 @@ def _track_name(fname, artist):
     return base.strip()
 
 
+def _slug(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    t = re.sub(r"[\u2019'`]", "", t)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def letras_com(artist, title):
+    """Letra de letras.com (texto plano) o None. Página: /artista/tema/, contenedor lyric-original / cnt-letra."""
+    import html as _h
+    try:
+        r = requests.get(f"https://www.letras.com/{_slug(artist)}/{_slug(title)}/", headers=UA, timeout=20)
+        time.sleep(.6)
+        if r.status_code != 200:
+            return None
+        m = re.search(r'<div[^>]+class="[^"]*(?:lyric-original|cnt-letra)[^"]*"[^>]*>(.*?)</div>', r.text, re.S)
+        if not m:
+            return None
+        t = re.sub(r"</p>\s*<p[^>]*>", "\n\n", m.group(1))
+        t = re.sub(r"<br\s*/?>", "\n", t)
+        t = _h.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+        return t if len(t) > 40 else None
+    except Exception:
+        return None
+
+
 def letras(cloud, path, files, artist, album, dry, log, maxn=20):
     """Letras gratis de LRCLIB junto a los temas: Letras/<tema>.lrc (sincronizada) o .txt."""
     if dry:
@@ -206,12 +233,19 @@ def letras(cloud, path, files, artist, album, dry, log, maxn=20):
             r = requests.get("https://lrclib.net/api/get", params={"artist_name": art, "track_name": title, "album_name": album}, headers=UA, timeout=20)
             time.sleep(.4)
             if r.status_code != 200:
+                t = letras_com(art, title)
+                if t:
+                    n += bool(cloud.put(f"{path}/Letras/{stem}.txt", t.encode(), "text/plain"))
                 continue
             j = r.json()
             if j.get("syncedLyrics"):
                 n += bool(cloud.put(f"{path}/Letras/{stem}.lrc", j["syncedLyrics"].encode(), "text/plain"))
             elif j.get("plainLyrics"):
                 n += bool(cloud.put(f"{path}/Letras/{stem}.txt", j["plainLyrics"].encode(), "text/plain"))
+            else:
+                t = letras_com(art, title)
+                if t:
+                    n += bool(cloud.put(f"{path}/Letras/{stem}.txt", t.encode(), "text/plain"))
         except Exception as e:
             log(f"  letra falló {title}: {e}")
     return n
