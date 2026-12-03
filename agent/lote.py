@@ -95,6 +95,16 @@ def main():
                 cloud.put(ip, json.dumps(base, ensure_ascii=False).encode(), "application/json", overwrite=True)
             except Exception as e:
                 print("índice:", e)
+    elif state.get("limp_fin") != hoy:
+        albums = agent.scan(cloud, root)
+        n = nombres.limpiar_carpetas(cloud, albums, root)
+        print(f"Carpetas renombradas: {n}")
+        if n:
+            state["num_fin"] = None      # vuelve a numerar con las rutas nuevas
+            seguir = True
+        else:
+            state["limp_fin"] = hoy
+        cambio = True
     elif state.get("num_fin") != hoy:
         # Orden y numeración de temas según la discografía (hasta 15 álbumes por paso) y fichas al día.
         albums = agent.scan(cloud, root)

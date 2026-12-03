@@ -409,6 +409,16 @@ def run_cloud(cfg, maxn, dry):
                 s_["ok"], s_["next"] = False, "2000-01-01"
         state["v190"] = now().strftime("%Y-%m-%d")
     albums = scan(cloud, root)
+    if not dry:
+        for _ in range(3):
+            try:
+                if not nombres.limpiar_carpetas(cloud, albums, root):
+                    break
+            except Exception as e:
+                print("limpiar_carpetas:", e)
+                break
+            SIN_AUDIO.clear()
+            albums = scan(cloud, root)
     try:
         if not dry:
             ordenes_texto.procesar(cloud, root, AgentFiles_read(cloud))

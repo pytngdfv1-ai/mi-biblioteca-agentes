@@ -365,3 +365,29 @@ def verificar_fichas(cloud, albums, root, state, log=print):
         except Exception as e:
             log("  verificar falló", path, e)
     return n
+
+
+def limpiar_carpetas(cloud, albums, root, log=print):
+    """Carpetas con espacios sobrantes al inicio/final o dobles («Álbum »): las renombra (MOVE de la carpeta).
+    Devuelve cuántas renombró; quien llama vuelve a escanear."""
+    import re
+    vistos, hechos = set(), 0
+    for p, _ in albums:
+        rel = [s for s in p[len(root):].split("/") if s]
+        acc = root
+        for s in rel:
+            ant, acc = acc, f"{acc}/{s}"
+            limpio = re.sub(r"\s+", " ", s).strip()
+            if limpio == s or acc in vistos:
+                continue
+            vistos.add(acc)
+            try:
+                if limpio and hasattr(cloud, "move") and cloud.move(acc, f"{ant}/{limpio}"):
+                    hechos += 1
+                    log(f"  carpeta renombrada: {acc!r} -> {limpio!r}")
+                else:
+                    log(f"  carpeta no renombrada: {acc!r}")
+            except Exception as e:
+                log("  limpiar_carpetas falló", acc, e)
+            break   # los niveles siguientes cambian de ruta: se reintentan tras reescanear
+    return hechos
