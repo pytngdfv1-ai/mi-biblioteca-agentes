@@ -41,7 +41,11 @@ def main():
         albums = []
         for p in lote:
             try:
-                albums.append((p, [n for n, es in cloud.list(p) if not es]))
+                its = cloud.list(p)
+                if not its:
+                    print("  prioridad: la carpeta no existe, se ignora:", p)
+                    continue
+                albums.append((p, [n for n, es in its if not es]))
             except Exception:
                 pass
         prep = prioridad.preparar(cloud, albums, root, state, pedidos=lote)
@@ -98,7 +102,12 @@ def main():
     elif state.get("limp_fin") != hoy:
         albums = agent.scan(cloud, root)
         n = nombres.limpiar_carpetas(cloud, albums, root)
-        print(f"Carpetas renombradas: {n}")
+        n += nombres.quitar_fantasmas(cloud, list(agent.SIN_AUDIO))
+        print(f"Carpetas renombradas/limpiadas: {n}")
+        try:
+            print("Orden manual:", nombres.orden_manual(cloud, agent.scan(cloud, root) if n else albums, root, state))
+        except Exception as e:
+            print("orden_manual:", e)
         if n:
             state["num_fin"] = None      # vuelve a numerar con las rutas nuevas
             seguir = True

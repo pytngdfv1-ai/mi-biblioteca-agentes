@@ -419,6 +419,11 @@ def run_cloud(cfg, maxn, dry):
                 break
             SIN_AUDIO.clear()
             albums = scan(cloud, root)
+    if not dry:
+        try:
+            nombres.quitar_fantasmas(cloud, list(SIN_AUDIO))
+        except Exception as e:
+            print("fantasmas:", e)
     try:
         if not dry:
             ordenes_texto.procesar(cloud, root, AgentFiles_read(cloud))

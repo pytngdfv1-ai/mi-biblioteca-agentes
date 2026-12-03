@@ -382,7 +382,15 @@ def limpiar_carpetas(cloud, albums, root, log=print):
                 continue
             vistos.add(acc)
             try:
-                if limpio and hasattr(cloud, "move") and cloud.move(acc, f"{ant}/{limpio}"):
+                if limpio and cloud.exists(f"{ant}/{limpio}"):
+                    items = cloud.list(acc)
+                    if not any(es for _, es in items) and all(f in FANTASMA for f, _ in items):
+                        cloud.delete(acc)      # copia vacía (solo ficha/portada) de una carpeta que ya existe sin el espacio
+                        hechos += 1
+                        log(f"  carpeta duplicada vacía borrada: {acc!r}")
+                    else:
+                        log(f"  carpeta con espacio y con archivos, no se toca: {acc!r}")
+                elif limpio and hasattr(cloud, "move") and cloud.move(acc, f"{ant}/{limpio}"):
                     hechos += 1
                     log(f"  carpeta renombrada: {acc!r} -> {limpio!r}")
                 else:
@@ -391,3 +399,21 @@ def limpiar_carpetas(cloud, albums, root, log=print):
                 log("  limpiar_carpetas falló", acc, e)
             break   # los niveles siguientes cambian de ruta: se reintentan tras reescanear
     return hechos
+
+
+FANTASMA = {"album.json", "Portada.jpg", "Contraportada.jpg", "objeto3d.json", "info.json"}
+
+
+def quitar_fantasmas(cloud, sin_audio, log=print):
+    """Carpetas de álbum sin audio, sin subcarpetas y solo con archivos que crea el agente (ficha/portada): se borran."""
+    n = 0
+    for p in list(sin_audio):
+        try:
+            items = cloud.list(p)
+            if items and not any(es for _, es in items) and all(f in FANTASMA for f, _ in items):
+                cloud.delete(p)
+                n += 1
+                log(f"  carpeta fantasma borrada: {p}")
+        except Exception as e:
+            log("  quitar_fantasmas falló", p, e)
+    return n
