@@ -100,6 +100,12 @@ class WebDav(Cloud):
             return True
         return Cloud.copy(self, src, dst)
 
+    def move(self, src, dst):
+        if self.exists(dst):
+            return False
+        r = self.s.request("MOVE", self._url(src), headers={"Destination": self._url(dst), "Overwrite": "F"}, timeout=300)
+        return r.status_code in (201, 204)
+
     def size(self, path):
         r = self.s.request("PROPFIND", self._url(path), headers={"Depth": "0"}, timeout=60)
         if r.status_code != 207:
