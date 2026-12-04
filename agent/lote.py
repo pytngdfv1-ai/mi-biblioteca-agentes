@@ -69,7 +69,7 @@ def main():
         ordenes_texto.procesar(cloud, root, agent.AgentFiles_read(cloud))
     except Exception as e:
         print("ordenes_texto:", e)
-    if state.get("letras_reintento") != "v2":
+    if state.get("letras_reintento") != "v3":
         try:
             ids = agent.AgentFiles_read(cloud)
             rutas = [a["ruta"].strip("/") for a in ids if "letras" in (a.get("falta") or [])]
@@ -81,7 +81,7 @@ def main():
                 if r not in ya:
                     its.append({"ruta": r, "pedido": agent.now().isoformat()})
             cloud.put(pp, json.dumps({"items": its}, ensure_ascii=False).encode(), "application/json", overwrite=True)
-            state["letras_reintento"] = "v2"
+            state["letras_reintento"] = "v3"
             print(f"Reintento de letras: {len(rutas)} álbumes a la cola")
         except Exception as e:
             print("reintento letras:", e)

@@ -219,9 +219,31 @@ def _lrclib(art, title, album):
     time.sleep(.4)
     if r.status_code == 200:
         for j in r.json() or []:
-            if (j.get("syncedLyrics") or j.get("plainLyrics")) and src_similar(j.get("trackName", ""), title) and src_similar(j.get("artistName", ""), art):
+            if (j.get("syncedLyrics") or j.get("plainLyrics")) and src_similar(j.get("trackName", ""), title) and _art_ok(j.get("artistName", ""), art):
+                return j
+    # solo por título (el artista puede estar escrito distinto: «Patricio Rey y sus Redonditos…» / «Los Redonditos…»)
+    r = requests.get("https://lrclib.net/api/search", params={"track_name": title}, headers=UA, timeout=20)
+    time.sleep(.4)
+    if r.status_code == 200:
+        for j in r.json() or []:
+            if (j.get("syncedLyrics") or j.get("plainLyrics")) and src_similar(j.get("trackName", ""), title) and _art_ok(j.get("artistName", ""), art):
                 return j
     return None
+
+
+def _palabras(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return {w for w in re.findall(r"[a-z0-9]+", t) if len(w) > 2 and w not in ("los", "las", "the", "and")}
+
+
+def _art_ok(a, b):
+    """Artistas equivalentes: ratio alto o comparten la mitad (o más) de las palabras significativas."""
+    if src_similar(a, b):
+        return True
+    wa, wb = _palabras(a), _palabras(b)
+    return bool(wa and wb) and len(wa & wb) * 2 >= min(len(wa), len(wb)) + 1
 
 
 def src_similar(a, b):
@@ -282,7 +304,7 @@ def letras(cloud, path, files, artist, album, dry, log, maxn=20):
             elif j and j.get("plainLyrics"):
                 n += bool(cloud.put(f"{path}/Letras/{stem}.txt", j["plainLyrics"].encode(), "text/plain"))
             else:
-                t = letras_com(art, title)
+                t = letras_com(art, title) or (letras_com(artist, title) if organizar.norm(art) != organizar.norm(artist) else None)
                 if t:
                     n += bool(cloud.put(f"{path}/Letras/{stem}.txt", t.encode(), "text/plain"))
         except Exception as e:
