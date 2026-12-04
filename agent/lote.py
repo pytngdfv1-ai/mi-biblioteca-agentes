@@ -27,6 +27,31 @@ def _formatos_pendientes(state):
     return [r for r in lista if r not in (state.get("formatos_hecho") or [])]
 
 
+def _parchear_indice(cloud, root, rutas):
+    """Actualiza falta/completo en indice.json con lo que dice el album.json de cada disco procesado."""
+    ip = f"{AG}/indice.json"
+    try:
+        base = json.loads(cloud.get(ip))
+    except Exception as e:
+        print("índice:", e)
+        return 0
+    n = 0
+    rel = {r.strip("/") for r in rutas}
+    for it in base.get("albums", []):
+        if it.get("ruta", "").strip("/") not in rel:
+            continue
+        try:
+            v = ficha._leer(cloud, f"{root}{it['ruta']}/album.json")
+            c = v.get("completitud") or {}
+            if c:
+                it["falta"], it["completo"] = c.get("falta") or [], c.get("completo")
+                n += 1
+        except Exception:
+            pass
+    cloud.put(ip, json.dumps(base, ensure_ascii=False).encode(), "application/json", overwrite=True)
+    return n
+
+
 def main():
     cfg = agent.load_configs()[0]
     cloud = clouds.make(cfg)
@@ -60,6 +85,14 @@ def main():
             print(f"Reintento de letras: {len(rutas)} álbumes a la cola")
         except Exception as e:
             print("reintento letras:", e)
+    if state.get("indice_letras") != "v1":
+        try:
+            ids = agent.AgentFiles_read(cloud)
+            print("Índice de letras al día:", _parchear_indice(cloud, root, [a["ruta"] for a in ids if "letras" in (a.get("falta") or [])]))
+            state["indice_letras"] = "v1"
+            cambio = True
+        except Exception as e:
+            print("índice letras:", e)
     pedidos = prioridad.leer(cloud, root)
     if pedidos:
         lote = pedidos[:LOTE]
@@ -94,6 +127,7 @@ def main():
                 state["pendientes"].pop(p, None)
             print(p, r["nota"] or "sin cambios")
         prioridad.terminar(cloud, root, set(lote))
+        print("Índice parcheado:", _parchear_indice(cloud, root, [p[len(root):] for p in lote]))
         seguir = len(pedidos) > LOTE
         cambio = True
     elif state.get("recon_fin") != hoy:
