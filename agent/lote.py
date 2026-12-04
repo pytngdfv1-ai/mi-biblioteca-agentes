@@ -93,6 +93,23 @@ def main():
             cambio = True
         except Exception as e:
             print("índice letras:", e)
+    if state.get("swap_casete_cd") != "v1":
+        p = f"{root}/Español/El Cuarteto De Nos/Otra navidad en las trincheras"
+        try:
+            if cloud.exists(f"{p}/Casete") and cloud.exists(f"{p}/CD"):
+                ok = cloud.move(f"{p}/Casete", f"{p}/_tmp_fmt") and cloud.move(f"{p}/CD", f"{p}/Casete") and cloud.move(f"{p}/_tmp_fmt", f"{p}/CD")
+                for carpeta, fmt in (("Casete", "Cassette"), ("CD", "CD")):
+                    ip = f"{p}/{carpeta}/info.json"
+                    if cloud.exists(ip):
+                        d = json.loads(cloud.get(ip))
+                        d["formato"] = fmt
+                        cloud.put(ip, json.dumps(d, ensure_ascii=False).encode(), "application/json", overwrite=True)
+                print("Casete/CD intercambiados:", ok)
+                if not ok:
+                    raise RuntimeError("move falló")
+            state["swap_casete_cd"] = "v1"
+        except Exception as e:
+            print("swap casete/cd:", e)
     pedidos = prioridad.leer(cloud, root)
     if pedidos:
         lote = pedidos[:LOTE]
