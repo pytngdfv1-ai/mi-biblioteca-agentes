@@ -417,3 +417,42 @@ def quitar_fantasmas(cloud, sin_audio, log=print):
         except Exception as e:
             log("  quitar_fantasmas falló", p, e)
     return n
+
+
+def _base_tema(f, artista):
+    import re
+    b = f.rsplit(".", 1)[0]
+    b = re.sub(r"^\s*\d{1,3}\s*[-.)_]+\s*", "", b)
+    if " - " in b and organizar.norm(b.split(" - ", 1)[0]) == organizar.norm(artista):
+        b = b.split(" - ", 1)[1]
+    return organizar.norm(b)
+
+
+PREF = [".flac", ".m4a"]
+
+
+def unificar_formatos(cloud, path, artista, log=print):
+    """Un tema con varios archivos (flac / m4a / mp4…): deja el de mejor formato (flac > m4a > resto)
+    y mueve los otros a <álbum>/_duplicados (nada se borra). Devuelve cuántos movió."""
+    items = [n for n, es in cloud.list(path) if not es and n.lower().endswith(organizar.AUDIO + (".mp4",))]
+    grupos = {}
+    for f in items:
+        grupos.setdefault(_base_tema(f, artista), []).append(f)
+    movidos = 0
+    for base, fs in grupos.items():
+        if len(fs) < 2:
+            continue
+        def rango(f):
+            e = "." + f.rsplit(".", 1)[1].lower()
+            return PREF.index(e) if e in PREF else len(PREF)
+        fs.sort(key=rango)
+        for f in fs[1:]:
+            try:
+                if not cloud.exists(f"{path}/_duplicados"):
+                    cloud.mkdir(f"{path}/_duplicados")
+                if cloud.move(f"{path}/{f}", f"{path}/_duplicados/{f}"):
+                    movidos += 1
+                    log(f"  formato: {f} -> _duplicados (queda {fs[0]})")
+            except Exception as e:
+                log("  unificar_formatos falló", f, e)
+    return movidos

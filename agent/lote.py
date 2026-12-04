@@ -18,6 +18,15 @@ RECON = 80
 AG = "_agente"
 
 
+def _formatos_pendientes(state):
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "formatos_manual.json")
+    try:
+        lista = json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        return []
+    return [r for r in lista if r not in (state.get("formatos_hecho") or [])]
+
+
 def main():
     cfg = agent.load_configs()[0]
     cloud = clouds.make(cfg)
@@ -99,6 +108,28 @@ def main():
                 cloud.put(ip, json.dumps(base, ensure_ascii=False).encode(), "application/json", overwrite=True)
             except Exception as e:
                 print("índice:", e)
+    elif _formatos_pendientes(state):
+        hechos = state.setdefault("formatos_hecho", [])
+        for rel in _formatos_pendientes(state):
+            p = f"{root}/{rel}"
+            artista = rel.split("/")[-2] if rel.count("/") >= 2 else ""
+            try:
+                m = nombres.unificar_formatos(cloud, p, artista)
+                files = [x for x, es in cloud.list(p) if not es]
+                nombres.orden_manual(cloud, [(p, files)], root, state)
+                nombres.refrescar_ficha(cloud, p, root, print)
+                state["albums"].pop(p, None)
+                pp = f"{AG}/prioridad.json"
+                pr = json.loads(cloud.get(pp)) if cloud.exists(pp) else {}
+                its = pr.get("items", [])
+                if not any(str(i.get("ruta", "")).strip("/") == rel for i in its):
+                    its.append({"ruta": rel, "pedido": agent.now().isoformat()})
+                    cloud.put(pp, json.dumps({"items": its}, ensure_ascii=False).encode(), "application/json", overwrite=True)
+                hechos.append(rel)
+                print(f"Formatos {rel}: {m} movidos")
+            except Exception as e:
+                print("formatos falló", rel, e)
+        cambio, seguir = True, True
     elif state.get("limp_fin") != hoy:
         albums = agent.scan(cloud, root)
         n = nombres.limpiar_carpetas(cloud, albums, root)
