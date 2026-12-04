@@ -74,7 +74,8 @@ def completar(cloud, albums, root, state, log=print):
                 break
             k = f"{path}|{carpeta}"
             ult = reg.get(k) or (reg.get(path) if carpeta == "Casete" else None)
-            if ult and (hoy - ult) < REINTENTO_DIAS * 86400:
+            man = f"{parts[-2]}|{parts[-1]}|{carpeta}".lower() in manual
+            if ult and (hoy - ult) < REINTENTO_DIAS * 86400 and not man:
                 continue
             lookups += 1
             reg[k] = hoy
