@@ -185,7 +185,48 @@ def _track_name(fname, artist):
         base = re.sub(r"^\s*\d{1,3}\s*[-.)_]*\s*", "", base)   # no quitar el «2» de «2 Minutos - …»
     if " - " in base and organizar.norm(base.split(" - ", 1)[0]) == organizar.norm(artist):
         base = base.split(" - ", 1)[1]
+    # «Tema - Artista - Álbum»: quita los segmentos finales que son artista o álbum
+    parts = [x.strip() for x in base.split(" - ")]
+    if len(parts) >= 2:
+        keep = [parts[0]]
+        for x in parts[1:]:
+            nx = organizar.norm(x)
+            if nx and nx not in (organizar.norm(artist), organizar.norm(_ALB[0])) and not _es_art_alb(nx):
+                keep.append(x)
+        base = " - ".join(keep)
     return base.strip()
+
+
+_ALB = [""]
+
+
+def _es_art_alb(nx):
+    """Segmento que parece artista/álbum ya conocido en esta carpeta (se llena desde letras())."""
+    return any(nx == k or (len(nx) > 5 and (nx in k or k in nx) and abs(len(nx) - len(k)) < 12) for k in _CONOCIDOS)
+
+
+_CONOCIDOS = set()
+
+
+def _lrclib(art, title, album):
+    """LRCLIB: get con álbum -> get sin álbum -> búsqueda. Devuelve dict o None."""
+    for params in ({"artist_name": art, "track_name": title, "album_name": album}, {"artist_name": art, "track_name": title}):
+        r = requests.get("https://lrclib.net/api/get", params=params, headers=UA, timeout=20)
+        time.sleep(.4)
+        if r.status_code == 200:
+            return r.json()
+    r = requests.get("https://lrclib.net/api/search", params={"q": f"{art} {title}"}, headers=UA, timeout=20)
+    time.sleep(.4)
+    if r.status_code == 200:
+        for j in r.json() or []:
+            if (j.get("syncedLyrics") or j.get("plainLyrics")) and src_similar(j.get("trackName", ""), title) and src_similar(j.get("artistName", ""), art):
+                return j
+    return None
+
+
+def src_similar(a, b):
+    import difflib
+    return difflib.SequenceMatcher(None, organizar.norm(a), organizar.norm(b)).ratio() >= .8
 
 
 def _slug(t):
@@ -221,6 +262,9 @@ def letras(cloud, path, files, artist, album, dry, log, maxn=20):
         return 0
     n = 0
     have = set(_listnames(cloud, f"{path}/Letras"))
+    _CONOCIDOS.clear()
+    _CONOCIDOS.update(x for x in (organizar.norm(artist), organizar.norm(album)) if x)
+    _ALB[0] = album or ""
     for f in sorted(files, key=natural)[:80]:
         if not f.lower().endswith(organizar.AUDIO) or n >= maxn:
             continue
@@ -230,17 +274,12 @@ def letras(cloud, path, files, artist, album, dry, log, maxn=20):
         if f"{stem}.lrc" in have or f"{stem}.txt" in have or not title:
             continue
         try:
-            r = requests.get("https://lrclib.net/api/get", params={"artist_name": art, "track_name": title, "album_name": album}, headers=UA, timeout=20)
-            time.sleep(.4)
-            if r.status_code != 200:
-                t = letras_com(art, title)
-                if t:
-                    n += bool(cloud.put(f"{path}/Letras/{stem}.txt", t.encode(), "text/plain"))
-                continue
-            j = r.json()
-            if j.get("syncedLyrics"):
+            j = _lrclib(art, title, album)
+            if j is None and organizar.norm(art) != organizar.norm(artist):
+                j = _lrclib(artist, title, album)
+            if j and j.get("syncedLyrics"):
                 n += bool(cloud.put(f"{path}/Letras/{stem}.lrc", j["syncedLyrics"].encode(), "text/plain"))
-            elif j.get("plainLyrics"):
+            elif j and j.get("plainLyrics"):
                 n += bool(cloud.put(f"{path}/Letras/{stem}.txt", j["plainLyrics"].encode(), "text/plain"))
             else:
                 t = letras_com(art, title)
