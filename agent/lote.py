@@ -9,6 +9,7 @@ import sys
 import agent
 import clouds
 import ficha
+import etiquetas
 import nombres
 import ordenes_texto
 import prioridad
@@ -202,6 +203,10 @@ def main():
         n = nombres.limpiar_carpetas(cloud, albums, root)
         n += nombres.quitar_fantasmas(cloud, list(agent.SIN_AUDIO))
         print(f"Carpetas renombradas/limpiadas: {n}")
+        try:
+            print("Etiquetas originales:", etiquetas.completar(cloud, albums, root, state, cap=60))
+        except Exception as e:
+            print("etiquetas:", e)
         try:
             print("Orden manual:", nombres.orden_manual(cloud, agent.scan(cloud, root) if n else albums, root, state))
         except Exception as e:
