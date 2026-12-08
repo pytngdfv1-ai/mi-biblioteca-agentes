@@ -303,6 +303,19 @@
    "New wave",
    "Rock"
   ],
-  "fuente": "Wikipedia"
+  "fuente": "Wikipedia",
+  "sello": "Interdisc"
+ },
+ {
+  "artista": "Los Romeos",
+  "album": "Los Romeos",
+  "año": 1992,
+  "sello": "DG Discos",
+  "generos": [
+   "Rock",
+   "Reggae",
+   "Ska"
+  ],
+  "fuente": "https://www.discogs.com/release/12693345-Los-Romeos-Los-Romeos"
  }
 ]
