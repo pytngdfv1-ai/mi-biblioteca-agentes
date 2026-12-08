@@ -270,5 +270,39 @@
    "Murga"
   ],
   "fuente": "El Observador (Tiny Desk Milo J y Agarrate Catalina)"
+ },
+ {
+  "artista": "Once Tiros",
+  "album": "Parvadomus",
+  "año": 2002,
+  "sello": "Bizarro Records",
+  "generos": [
+   "Rock",
+   "Ska punk",
+   "Punk rock",
+   "Reggae"
+  ],
+  "fuente": "https://www.discogs.com/release/7189094-Once-Tiros-Parvadomus"
+ },
+ {
+  "artista": "Soda Stereo",
+  "album": "Este es tu rock",
+  "año": 2006,
+  "sello": "Sony BMG",
+  "generos": [
+   "Rock",
+   "Rock alternativo"
+  ],
+  "fuente": "https://www.discogs.com/release/12205842-Soda-Stereo-Este-Es-Tu-Rock"
+ },
+ {
+  "artista": "Los Abuelos de la Nada",
+  "album": "Vasos y Besos",
+  "año": 1983,
+  "generos": [
+   "New wave",
+   "Rock"
+  ],
+  "fuente": "Wikipedia"
  }
 ]
