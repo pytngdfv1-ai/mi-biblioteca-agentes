@@ -262,16 +262,6 @@
   "fuente": "AllMusic"
  },
  {
-  "artista": "Milo j, Agarrate Catalina",
-  "album": "Milo J",
-  "generos": [
-   "Hip hop",
-   "Folclore",
-   "Murga"
-  ],
-  "fuente": "El Observador (Tiny Desk Milo J y Agarrate Catalina)"
- },
- {
   "artista": "Once Tiros",
   "album": "Parvadomus",
   "año": 2002,
@@ -297,18 +287,18 @@
  },
  {
   "artista": "Los Abuelos de la Nada",
-  "album": "Vasos y Besos",
+  "album": "Mil horas",
   "año": 1983,
+  "sello": "Interdisc",
   "generos": [
    "New wave",
    "Rock"
   ],
-  "fuente": "Wikipedia",
-  "sello": "Interdisc"
+  "fuente": "Wikipedia (álbum Vasos y besos, 1983)"
  },
  {
   "artista": "Los Romeos",
-  "album": "Los Romeos",
+  "album": "basura",
   "año": 1992,
   "sello": "DG Discos",
   "generos": [
@@ -317,5 +307,15 @@
    "Ska"
   ],
   "fuente": "https://www.discogs.com/release/12693345-Los-Romeos-Los-Romeos"
+ },
+ {
+  "artista": "Milo J, Agarrate Catalina y Mex Urtizberea",
+  "album": "Negra Murguera",
+  "año": 2024,
+  "generos": [
+   "Murga",
+   "Rock"
+  ],
+  "fuente": "YouTube (Sesiones ¡FA! #17)"
  }
 ]
