@@ -278,6 +278,83 @@ def letras_com(artist, title):
         return None
 
 
+def letras_mus(artist, title):
+    """Mismo sitio que letras.com (dominio letras.mus.br): otro índice de temas."""
+    import html as _h
+    try:
+        r = requests.get(f"https://www.letras.mus.br/{_slug(artist)}/{_slug(title)}/", headers=UA, timeout=20)
+        time.sleep(.6)
+        if r.status_code != 200:
+            return None
+        m = re.search(r'<div[^>]+class="[^"]*(?:lyric-original|cnt-letra)[^"]*"[^>]*>(.*?)</div>', r.text, re.S)
+        if not m:
+            return None
+        t = re.sub(r"</p>\s*<p[^>]*>", "\n\n", m.group(1))
+        t = re.sub(r"<br\s*/?>", "\n", t)
+        t = _h.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+        return t if len(t) > 40 else None
+    except Exception:
+        return None
+
+
+def lyrics_ovh(artist, title):
+    """API gratuita lyrics.ovh: /v1/<artista>/<tema> -> {'lyrics': ...}."""
+    import urllib.parse as up
+    try:
+        r = requests.get(f"https://api.lyrics.ovh/v1/{up.quote(artist, safe='')}/{up.quote(title, safe='')}", headers=UA, timeout=20)
+        time.sleep(.6)
+        if r.status_code != 200:
+            return None
+        t = (r.json().get("lyrics") or "").replace("\r\n", "\n").strip()
+        return t if len(t) > 40 else None
+    except Exception:
+        return None
+
+
+def genius(artist, title):
+    """Genius sin clave: búsqueda pública + contenedores data-lyrics-container. Solo acepta artista y tema parecidos."""
+    import html as _h
+    try:
+        r = requests.get("https://genius.com/api/search/song", params={"q": f"{artist} {title}"}, headers=UA, timeout=20)
+        time.sleep(.6)
+        if r.status_code != 200:
+            return None
+        url = None
+        for sec in (r.json().get("response", {}).get("sections") or []):
+            for h in sec.get("hits", []):
+                x = h.get("result", {})
+                if src_similar(x.get("title", ""), title) and _art_ok(x.get("primary_artist", {}).get("name", ""), artist):
+                    url = x.get("url")
+                    break
+            if url:
+                break
+        if not url:
+            return None
+        p = requests.get(url, headers=UA, timeout=25)
+        time.sleep(.6)
+        if p.status_code != 200:
+            return None
+        partes = re.findall(r'<div[^>]+data-lyrics-container="true"[^>]*>(.*?)</div>', p.text, re.S)
+        if not partes:
+            return None
+        t = "\n".join(partes)
+        t = re.sub(r"<br\s*/?>", "\n", t)
+        t = _h.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+        return t if len(t) > 40 else None
+    except Exception:
+        return None
+
+
+def letra_externa(artist, title, art2=None):
+    """Cadena de puentes de letras (texto plano), del más al menos fiable."""
+    for a in [artist] + ([art2] if art2 and art2 != artist else []):
+        for fn in (letras_com, letras_mus, lyrics_ovh, genius):
+            t = fn(a, title)
+            if t:
+                return t
+    return None
+
+
 def letras(cloud, path, files, artist, album, dry, log, maxn=20):
     """Letras gratis de LRCLIB junto a los temas: Letras/<tema>.lrc (sincronizada) o .txt."""
     if dry:
@@ -304,7 +381,7 @@ def letras(cloud, path, files, artist, album, dry, log, maxn=20):
             elif j and j.get("plainLyrics"):
                 n += bool(cloud.put(f"{path}/Letras/{stem}.txt", j["plainLyrics"].encode(), "text/plain"))
             else:
-                t = letras_com(art, title) or (letras_com(artist, title) if organizar.norm(art) != organizar.norm(artist) else None)
+                t = letra_externa(art, title, artist)
                 if t:
                     n += bool(cloud.put(f"{path}/Letras/{stem}.txt", t.encode(), "text/plain"))
         except Exception as e:

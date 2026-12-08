@@ -148,8 +148,8 @@ def caa(mbid, rgid=None):
         if "front" in out:
             break
     if "back" not in out and rgid:
-        d = _json("https://musicbrainz.org/ws/2/release", {"release-group": rgid, "status": "official", "limit": 5, "fmt": "json"}, mb=True)
-        for r in (d or {}).get("releases", [])[:5]:
+        d = _json("https://musicbrainz.org/ws/2/release", {"release-group": rgid, "limit": 25, "fmt": "json"}, mb=True)
+        for r in (d or {}).get("releases", [])[:25]:
             if r.get("id") == mbid:
                 continue
             c = _json(f"https://coverartarchive.org/release/{r['id']}")
