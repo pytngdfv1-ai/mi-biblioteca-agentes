@@ -241,5 +241,34 @@
   ],
   "pais": "Argentina",
   "fuente": "Wikipedia"
+ },
+ {
+  "artista": "Chicago",
+  "album": "Non Stop Dancing ’83  Party Power",
+  "año": 1983,
+  "sello": "Polydor",
+  "generos": [
+   "Easy listening",
+   "Pop orquestal"
+  ],
+  "fuente": "Rare Vinyl / 45worlds (POLD 5094; el disco es de James Last)"
+ },
+ {
+  "artista": "Santos Inocentes",
+  "album": "Emporio Bizarro",
+  "generos": [
+   "Rock latino"
+  ],
+  "fuente": "AllMusic"
+ },
+ {
+  "artista": "Milo j, Agarrate Catalina",
+  "album": "Milo J",
+  "generos": [
+   "Hip hop",
+   "Folclore",
+   "Murga"
+  ],
+  "fuente": "El Observador (Tiny Desk Milo J y Agarrate Catalina)"
  }
 ]
