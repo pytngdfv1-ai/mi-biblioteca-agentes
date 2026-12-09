@@ -1,0 +1,33 @@
+name: Agente de letras
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: agente-nube
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KOOFR_EMAIL: ${{ secrets.KOOFR_EMAIL }}
+      KOOFR_APP_PASSWORD: ${{ secrets.KOOFR_APP_PASSWORD }}
+      KOOFR_FOLDER: ${{ secrets.KOOFR_FOLDER }}
+      DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+      CLOUDS: ${{ secrets.CLOUDS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng
+      - run: pip install -r agent/requirements.txt
+      - working-directory: agent
+        run: python reparador.py letras
