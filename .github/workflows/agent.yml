@@ -21,6 +21,10 @@ concurrency:
   group: agente-nube
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   agente:
     if: github.event_name != 'schedule' || github.event.schedule != '17 18 * * *' || github.run_started_at < '2026-12-04'
@@ -58,3 +62,14 @@ jobs:
           MAX_ALBUMS: ${{ github.event.inputs.max_albums }}
           DRY_RUN: ${{ steps.check.outputs.dry }}
           ORDEN: ${{ steps.check.outputs.orden }}
+      # Los horarios propios de los agentes reparadores no se activaban: este los despierta, uno por corrida
+      # (rota verificador / letras / datos). Uno solo para que no se cancelen entre sí al esperar el turno.
+      - name: Despertar un agente reparador
+        if: always() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          h=$(date -u +%H); n=$(( (10#$h / 3) % 3 ))
+          case $n in 0) w=verificador.yml;; 1) w=reparar-letras.yml;; *) w=reparar-datos.yml;; esac
+          echo "Lanzando $w"
+          gh workflow run "$w" --ref main || echo "no se pudo lanzar $w"
