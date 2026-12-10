@@ -3,13 +3,13 @@
     "artista": "Brujería",
     "album": "Raza odiada",
     "año": 1995,
-    "sello": "Roadrunner",
+    "sello": "Roadrunner Records",
     "generos": [
+      "Metal",
       "Grindcore",
-      "Death metal",
-      "Groove metal",
-      "Sludge metal"
+      "Groove Metal"
     ],
+    "pais": "",
     "fuente": "Wikipedia"
   },
   {
@@ -28,9 +28,11 @@
     "artista": "2 Minutos",
     "album": "Valentín Alsina",
     "año": 1994,
+    "sello": "Interdisc",
     "generos": [
-      "Punk rock",
-      "Street punk"
+      "Punk",
+      "Rock",
+      "Punk Rock"
     ],
     "pais": "AR",
     "fuente": "Wikipedia"
@@ -44,8 +46,8 @@
       "Pop rock",
       "Latin alternative"
     ],
-    "fuente": "Wikipedia",
-    "pais": "MX"
+    "pais": "MX",
+    "fuente": "Wikipedia"
   },
   {
     "artista": "Café Tacvba",
@@ -57,8 +59,8 @@
       "Rock en español",
       "Norteño"
     ],
-    "fuente": "Wikipedia",
-    "pais": "MX"
+    "pais": "MX",
+    "fuente": "Wikipedia"
   },
   {
     "artista": "Gustavo Cerati",
@@ -72,17 +74,18 @@
       "Post-grunge",
       "Hard rock"
     ],
-    "fuente": "Wikipedia",
-    "pais": "AR"
+    "pais": "AR",
+    "fuente": "Wikipedia"
   },
   {
     "artista": "Attaque 77",
     "album": "Antihumano",
     "año": 2003,
+    "sello": "BMG Argentina",
     "generos": [
-      "Punk rock",
-      "Alternative rock",
-      "Pop punk"
+      "Rock",
+      "Punk",
+      "Punk Rock"
     ],
     "pais": "AR",
     "fuente": "Wikipedia"
@@ -91,6 +94,7 @@
     "artista": "Attaque 77",
     "album": "Ángeles caídos",
     "año": 1992,
+    "sello": "",
     "generos": [
       "Punk rock",
       "Alternative rock",
@@ -116,6 +120,8 @@
     "artista": "Fito Páez",
     "album": "Giros",
     "año": 1985,
+    "sello": "",
+    "generos": [],
     "pais": "AR",
     "fuente": "Wikipedia"
   },
@@ -124,8 +130,9 @@
     "album": "Parachutes",
     "año": 2000,
     "sello": "Parlophone",
-    "fuente": "Wikipedia",
-    "pais": "GB"
+    "generos": [],
+    "pais": "GB",
+    "fuente": "Wikipedia"
   },
   {
     "artista": "Coldplay",
@@ -137,8 +144,8 @@
       "Post-Britpop",
       "Indie rock"
     ],
-    "fuente": "Wikipedia",
-    "pais": "GB"
+    "pais": "GB",
+    "fuente": "Wikipedia"
   },
   {
     "artista": "Coldplay",
@@ -151,8 +158,8 @@
       "Dance-rock",
       "New wave"
     ],
-    "fuente": "Wikipedia",
-    "pais": "GB"
+    "pais": "GB",
+    "fuente": "Wikipedia"
   },
   {
     "artista": "The Doors",
@@ -231,17 +238,19 @@
     "artista": "Los Rodríguez",
     "album": "Palabras más, palabras menos",
     "año": 1995,
+    "sello": "",
     "generos": [
       "Rock en español",
       "Pop rock"
     ],
-    "fuente": "Wikipedia",
-    "pais": "ES"
+    "pais": "ES",
+    "fuente": "Wikipedia"
   },
   {
     "artista": "Patricio Rey y sus Redonditos de Ricota",
     "album": "Cordero Atado",
     "año": 1993,
+    "sello": "",
     "generos": [
       "Rock en español",
       "Rock alternativo"
@@ -258,17 +267,19 @@
       "Easy listening",
       "Pop orquestal"
     ],
-    "fuente": "Rare Vinyl / 45worlds (POLD 5094; el disco es de James Last)",
-    "pais": "DE"
+    "pais": "DE",
+    "fuente": "Rare Vinyl / 45worlds (POLD 5094; el disco es de James Last)"
   },
   {
     "artista": "Santos Inocentes",
     "album": "Emporio Bizarro",
+    "año": null,
+    "sello": "",
     "generos": [
       "Rock latino"
     ],
-    "fuente": "AllMusic",
-    "pais": "AR"
+    "pais": "AR",
+    "fuente": "AllMusic"
   },
   {
     "artista": "Once Tiros",
@@ -281,8 +292,8 @@
       "Punk rock",
       "Reggae"
     ],
-    "fuente": "https://www.discogs.com/release/7189094-Once-Tiros-Parvadomus",
-    "pais": "UY"
+    "pais": "UY",
+    "fuente": "https://www.discogs.com/release/7189094-Once-Tiros-Parvadomus"
   },
   {
     "artista": "Soda Stereo",
@@ -293,8 +304,8 @@
       "Rock",
       "Rock alternativo"
     ],
-    "fuente": "https://www.discogs.com/release/12205842-Soda-Stereo-Este-Es-Tu-Rock",
-    "pais": "AR"
+    "pais": "AR",
+    "fuente": "https://www.discogs.com/release/12205842-Soda-Stereo-Este-Es-Tu-Rock"
   },
   {
     "artista": "Los Abuelos de la Nada",
@@ -305,8 +316,8 @@
       "New wave",
       "Rock"
     ],
-    "fuente": "Wikipedia (álbum Vasos y besos, 1983)",
-    "pais": "AR"
+    "pais": "AR",
+    "fuente": "Wikipedia (álbum Vasos y besos, 1983)"
   },
   {
     "artista": "Los Romeos",
@@ -318,16 +329,19 @@
       "Reggae",
       "Ska"
     ],
+    "pais": "",
     "fuente": "https://www.discogs.com/release/12693345-Los-Romeos-Los-Romeos"
   },
   {
     "artista": "Milo J, Agarrate Catalina y Mex Urtizberea",
     "album": "Negra Murguera",
     "año": 2024,
+    "sello": "",
     "generos": [
       "Murga",
       "Rock"
     ],
+    "pais": "",
     "fuente": "YouTube (Sesiones ¡FA! #17)"
   }
 ]
