@@ -1,321 +1,347 @@
 [
- {
-  "artista": "Brujería",
-  "album": "Raza odiada",
-  "año": 1995,
-  "sello": "Roadrunner",
-  "generos": [
-   "Grindcore",
-   "Death metal",
-   "Groove metal",
-   "Sludge metal"
-  ],
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Attaque 77",
-  "album": "El cielo puede esperar",
-  "año": 1990,
-  "sello": "Radio Trípoli",
-  "generos": [
-   "Punk rock",
-   "Pop punk"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "2 Minutos",
-  "album": "Valentín Alsina",
-  "año": 1994,
-  "generos": [
-   "Punk rock",
-   "Street punk"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Café Tacvba",
-  "album": "Cuatro caminos",
-  "año": 2003,
-  "sello": "Universal Music México",
-  "generos": [
-   "Pop rock",
-   "Latin alternative"
-  ],
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Café Tacvba",
-  "album": "Re",
-  "año": 1994,
-  "sello": "Warner Music México",
-  "generos": [
-   "Latin alternative",
-   "Rock en español",
-   "Norteño"
-  ],
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Gustavo Cerati",
-  "album": "Ahí vamos",
-  "año": 2006,
-  "sello": "Sony BMG",
-  "generos": [
-   "Alternative rock",
-   "Power pop",
-   "Pop rock",
-   "Post-grunge",
-   "Hard rock"
-  ],
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Attaque 77",
-  "album": "Antihumano",
-  "año": 2003,
-  "generos": [
-   "Punk rock",
-   "Alternative rock",
-   "Pop punk"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Attaque 77",
-  "album": "Ángeles caídos",
-  "año": 1992,
-  "generos": [
-   "Punk rock",
-   "Alternative rock",
-   "Pop punk"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Divididos",
-  "album": "La era de la boludez",
-  "año": 1993,
-  "sello": "PolyGram",
-  "generos": [
-   "Hard rock",
-   "Rock psicodélico",
-   "Rock argentino"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Fito Páez",
-  "album": "Giros",
-  "año": 1985,
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Coldplay",
-  "album": "Parachutes",
-  "año": 2000,
-  "sello": "Parlophone",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Coldplay",
-  "album": "A Rush of Blood to the Head",
-  "año": 2002,
-  "sello": "Parlophone",
-  "generos": [
-   "Alternative rock",
-   "Post-Britpop",
-   "Indie rock"
-  ],
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Coldplay",
-  "album": "Mylo Xyloto",
-  "año": 2011,
-  "sello": "Parlophone",
-  "generos": [
-   "Alternative rock",
-   "Pop rock",
-   "Dance-rock",
-   "New wave"
-  ],
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "The Doors",
-  "album": "Morrison Hotel",
-  "año": 1970,
-  "sello": "Elektra",
-  "generos": [
-   "Blues rock",
-   "Psicodelia",
-   "R&B"
-  ],
-  "pais": "Estados Unidos",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "AC/DC",
-  "album": "Who Made Who",
-  "año": 1986,
-  "sello": "Albert",
-  "generos": [
-   "Hard rock"
-  ],
-  "pais": "Australia",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Attaque 77",
-  "album": "Otras canciones",
-  "año": 1995,
-  "sello": "Radio Trípoli",
-  "generos": [
-   "Punk rock",
-   "Pop punk"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Babasónicos",
-  "album": "Infame",
-  "año": 2003,
-  "sello": "Sony Music",
-  "generos": [
-   "Rock alternativo",
-   "Pop rock"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Soda Stereo",
-  "album": "Soda Stereo",
-  "año": 1984,
-  "sello": "CBS",
-  "generos": [
-   "Rock en español",
-   "New wave",
-   "Pop rock"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Fito Páez",
-  "album": "El amor después del amor",
-  "año": 1992,
-  "sello": "WEA",
-  "generos": [
-   "Pop rock",
-   "Rock en español"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Los Rodríguez",
-  "album": "Palabras más, palabras menos",
-  "año": 1995,
-  "generos": [
-   "Rock en español",
-   "Pop rock"
-  ],
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Patricio Rey y sus Redonditos de Ricota",
-  "album": "Cordero Atado",
-  "año": 1993,
-  "generos": [
-   "Rock en español",
-   "Rock alternativo"
-  ],
-  "pais": "Argentina",
-  "fuente": "Wikipedia"
- },
- {
-  "artista": "Chicago",
-  "album": "Non Stop Dancing ’83  Party Power",
-  "año": 1983,
-  "sello": "Polydor",
-  "generos": [
-   "Easy listening",
-   "Pop orquestal"
-  ],
-  "fuente": "Rare Vinyl / 45worlds (POLD 5094; el disco es de James Last)"
- },
- {
-  "artista": "Santos Inocentes",
-  "album": "Emporio Bizarro",
-  "generos": [
-   "Rock latino"
-  ],
-  "fuente": "AllMusic"
- },
- {
-  "artista": "Once Tiros",
-  "album": "Parvadomus",
-  "año": 2002,
-  "sello": "Bizarro Records",
-  "generos": [
-   "Rock",
-   "Ska punk",
-   "Punk rock",
-   "Reggae"
-  ],
-  "fuente": "https://www.discogs.com/release/7189094-Once-Tiros-Parvadomus"
- },
- {
-  "artista": "Soda Stereo",
-  "album": "Este es tu rock",
-  "año": 2006,
-  "sello": "Sony BMG",
-  "generos": [
-   "Rock",
-   "Rock alternativo"
-  ],
-  "fuente": "https://www.discogs.com/release/12205842-Soda-Stereo-Este-Es-Tu-Rock"
- },
- {
-  "artista": "Los Abuelos de la Nada",
-  "album": "Mil horas",
-  "año": 1983,
-  "sello": "Interdisc",
-  "generos": [
-   "New wave",
-   "Rock"
-  ],
-  "fuente": "Wikipedia (álbum Vasos y besos, 1983)"
- },
- {
-  "artista": "Los Romeos",
-  "album": "basura",
-  "año": 1992,
-  "sello": "DG Discos",
-  "generos": [
-   "Rock",
-   "Reggae",
-   "Ska"
-  ],
-  "fuente": "https://www.discogs.com/release/12693345-Los-Romeos-Los-Romeos"
- },
- {
-  "artista": "Milo J, Agarrate Catalina y Mex Urtizberea",
-  "album": "Negra Murguera",
-  "año": 2024,
-  "generos": [
-   "Murga",
-   "Rock"
-  ],
-  "fuente": "YouTube (Sesiones ¡FA! #17)"
- }
+  {
+    "artista": "Brujería",
+    "album": "Raza odiada",
+    "año": 1995,
+    "sello": "Roadrunner",
+    "generos": [
+      "Grindcore",
+      "Death metal",
+      "Groove metal",
+      "Sludge metal"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Attaque 77",
+    "album": "El cielo puede esperar",
+    "año": 1990,
+    "sello": "Radio Trípoli",
+    "generos": [
+      "Punk rock",
+      "Pop punk"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "2 Minutos",
+    "album": "Valentín Alsina",
+    "año": 1994,
+    "sello": "",
+    "generos": [
+      "Punk rock",
+      "Street punk"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Café Tacvba",
+    "album": "Cuatro caminos",
+    "año": 2003,
+    "sello": "Universal Music México",
+    "generos": [
+      "Pop rock",
+      "Latin alternative"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Café Tacvba",
+    "album": "Re",
+    "año": 1994,
+    "sello": "Warner Music México",
+    "generos": [
+      "Latin alternative",
+      "Rock en español",
+      "Norteño"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Gustavo Cerati",
+    "album": "Ahí vamos",
+    "año": 2006,
+    "sello": "Sony BMG",
+    "generos": [
+      "Alternative rock",
+      "Power pop",
+      "Pop rock",
+      "Post-grunge",
+      "Hard rock"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Attaque 77",
+    "album": "Antihumano",
+    "año": 2003,
+    "sello": "",
+    "generos": [
+      "Punk rock",
+      "Alternative rock",
+      "Pop punk"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Attaque 77",
+    "album": "Ángeles caídos",
+    "año": 1992,
+    "sello": "",
+    "generos": [
+      "Punk rock",
+      "Alternative rock",
+      "Pop punk"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Divididos",
+    "album": "La era de la boludez",
+    "año": 1993,
+    "sello": "PolyGram",
+    "generos": [
+      "Hard rock",
+      "Rock psicodélico",
+      "Rock argentino"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Fito Páez",
+    "album": "Giros",
+    "año": 1985,
+    "sello": "",
+    "generos": [],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Coldplay",
+    "album": "Parachutes",
+    "año": 2000,
+    "sello": "Parlophone",
+    "generos": [],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Coldplay",
+    "album": "A Rush of Blood to the Head",
+    "año": 2002,
+    "sello": "Parlophone",
+    "generos": [
+      "Alternative rock",
+      "Post-Britpop",
+      "Indie rock"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Coldplay",
+    "album": "Mylo Xyloto",
+    "año": 2011,
+    "sello": "Parlophone",
+    "generos": [
+      "Alternative rock",
+      "Pop rock",
+      "Dance-rock",
+      "New wave"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "The Doors",
+    "album": "Morrison Hotel",
+    "año": 1970,
+    "sello": "Elektra",
+    "generos": [
+      "Blues rock",
+      "Psicodelia",
+      "R&B"
+    ],
+    "pais": "ESTADOS UNIDOS",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "AC/DC",
+    "album": "Who Made Who",
+    "año": 1986,
+    "sello": "Albert",
+    "generos": [
+      "Hard rock"
+    ],
+    "pais": "AUSTRALIA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Attaque 77",
+    "album": "Otras canciones",
+    "año": 1995,
+    "sello": "Radio Trípoli",
+    "generos": [
+      "Punk rock",
+      "Pop punk"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Babasónicos",
+    "album": "Infame",
+    "año": 2003,
+    "sello": "Sony Music",
+    "generos": [
+      "Rock alternativo",
+      "Pop rock"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Soda Stereo",
+    "album": "Soda Stereo",
+    "año": 1984,
+    "sello": "CBS",
+    "generos": [
+      "Rock en español",
+      "New wave",
+      "Pop rock"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Fito Páez",
+    "album": "El amor después del amor",
+    "año": 1992,
+    "sello": "WEA",
+    "generos": [
+      "Pop rock",
+      "Rock en español"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Los Rodríguez",
+    "album": "Palabras más, palabras menos",
+    "año": 1995,
+    "sello": "",
+    "generos": [
+      "Rock en español",
+      "Pop rock"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Patricio Rey y sus Redonditos de Ricota",
+    "album": "Cordero Atado",
+    "año": 1993,
+    "sello": "",
+    "generos": [
+      "Rock en español",
+      "Rock alternativo"
+    ],
+    "pais": "ARGENTINA",
+    "fuente": "Wikipedia"
+  },
+  {
+    "artista": "Chicago",
+    "album": "Non Stop Dancing ’83  Party Power",
+    "año": 1983,
+    "sello": "Polydor",
+    "generos": [
+      "Easy listening",
+      "Pop orquestal"
+    ],
+    "pais": "",
+    "fuente": "Rare Vinyl / 45worlds (POLD 5094; el disco es de James Last)"
+  },
+  {
+    "artista": "Santos Inocentes",
+    "album": "Emporio Bizarro",
+    "año": null,
+    "sello": "",
+    "generos": [
+      "Rock latino"
+    ],
+    "pais": "",
+    "fuente": "AllMusic"
+  },
+  {
+    "artista": "Once Tiros",
+    "album": "Parvadomus",
+    "año": 2002,
+    "sello": "Bizarro Records",
+    "generos": [
+      "Rock",
+      "Ska punk",
+      "Punk rock",
+      "Reggae"
+    ],
+    "pais": "",
+    "fuente": "https://www.discogs.com/release/7189094-Once-Tiros-Parvadomus"
+  },
+  {
+    "artista": "Soda Stereo",
+    "album": "Este es tu rock",
+    "año": 2006,
+    "sello": "Sony BMG",
+    "generos": [
+      "Rock",
+      "Rock alternativo"
+    ],
+    "pais": "",
+    "fuente": "https://www.discogs.com/release/12205842-Soda-Stereo-Este-Es-Tu-Rock"
+  },
+  {
+    "artista": "Los Abuelos de la Nada",
+    "album": "Mil horas",
+    "año": 1983,
+    "sello": "Interdisc",
+    "generos": [
+      "New wave",
+      "Rock"
+    ],
+    "pais": "",
+    "fuente": "Wikipedia (álbum Vasos y besos, 1983)"
+  },
+  {
+    "artista": "Los Romeos",
+    "album": "basura",
+    "año": 1992,
+    "sello": "DG Discos",
+    "generos": [
+      "Rock",
+      "Reggae",
+      "Ska"
+    ],
+    "pais": "",
+    "fuente": "https://www.discogs.com/release/12693345-Los-Romeos-Los-Romeos"
+  },
+  {
+    "artista": "Milo J, Agarrate Catalina y Mex Urtizberea",
+    "album": "Negra Murguera",
+    "año": 2024,
+    "sello": "",
+    "generos": [
+      "Murga",
+      "Rock"
+    ],
+    "pais": "",
+    "fuente": "YouTube (Sesiones ¡FA! #17)"
+  }
 ]
