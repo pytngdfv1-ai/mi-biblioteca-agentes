@@ -255,10 +255,11 @@
     "artista": "Patricio Rey y sus Redonditos de Ricota",
     "album": "Cordero Atado",
     "año": 1993,
-    "sello": "",
+    "sello": "Del Cielito",
     "generos": [
-      "Rock en español",
-      "Rock alternativo"
+      "Rock",
+      "Alternative Rock",
+      "Post-punk"
     ],
     "pais": "AR",
     "fuente": "Wikipedia"
@@ -266,24 +267,25 @@
   {
     "artista": "Chicago",
     "album": "Non Stop Dancing ’83  Party Power",
-    "año": 1983,
-    "sello": "Polydor",
+    "año": 1993,
+    "sello": "Del Cielito",
     "generos": [
-      "Easy listening",
-      "Pop orquestal"
+      "Rock",
+      "Alternative Rock",
+      "Post-punk"
     ],
-    "pais": "",
+    "pais": "AR",
     "fuente": "Rare Vinyl / 45worlds (POLD 5094; el disco es de James Last)"
   },
   {
     "artista": "Santos Inocentes",
     "album": "Emporio Bizarro",
     "año": 1998,
-    "sello": "",
+    "sello": "Warner Music Argentina",
     "generos": [
       "Rock latino"
     ],
-    "pais": "",
+    "pais": "AR",
     "fuente": "AllMusic"
   },
   {
