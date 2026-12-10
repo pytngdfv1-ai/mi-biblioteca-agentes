@@ -3,14 +3,13 @@
     "artista": "Brujería",
     "album": "Raza odiada",
     "año": 1995,
-    "sello": "Roadrunner",
+    "sello": "Roadrunner Records",
     "generos": [
+      "Metal",
       "Grindcore",
-      "Death metal",
-      "Groove metal",
-      "Sludge metal"
+      "Groove Metal"
     ],
-    "pais": "",
+    "pais": "BR",
     "fuente": "Wikipedia"
   },
   {
@@ -29,10 +28,11 @@
     "artista": "2 Minutos",
     "album": "Valentín Alsina",
     "año": 1994,
-    "sello": "",
+    "sello": "Interdisc",
     "generos": [
-      "Punk rock",
-      "Street punk"
+      "Punk",
+      "Rock",
+      "Punk Rock"
     ],
     "pais": "AR",
     "fuente": "Wikipedia"
@@ -41,51 +41,50 @@
     "artista": "Café Tacvba",
     "album": "Cuatro caminos",
     "año": 2003,
-    "sello": "Universal Music México",
+    "sello": "MCA Records",
     "generos": [
-      "Pop rock",
-      "Latin alternative"
+      "Latin",
+      "Rock",
+      "Alternative Rock"
     ],
-    "pais": "",
+    "pais": "MX",
     "fuente": "Wikipedia"
   },
   {
     "artista": "Café Tacvba",
     "album": "Re",
     "año": 1994,
-    "sello": "Warner Music México",
+    "sello": "Warner Music Argentina",
     "generos": [
-      "Latin alternative",
-      "Rock en español",
-      "Norteño"
+      "Alternative Rock",
+      "Latin",
+      "Rock"
     ],
-    "pais": "",
+    "pais": "AR",
     "fuente": "Wikipedia"
   },
   {
     "artista": "Gustavo Cerati",
     "album": "Ahí vamos",
     "año": 2006,
-    "sello": "Sony BMG",
+    "sello": "Ariola",
     "generos": [
-      "Alternative rock",
-      "Power pop",
-      "Pop rock",
-      "Post-grunge",
-      "Hard rock"
+      "Rock",
+      "Pop",
+      "Alternative Rock"
     ],
-    "pais": "",
+    "pais": "AR",
     "fuente": "Wikipedia"
   },
   {
     "artista": "Attaque 77",
     "album": "Antihumano",
     "año": 2003,
-    "sello": "",
+    "sello": "BMG Argentina",
     "generos": [
-      "Punk rock",
-      "Alternative rock",
-      "Pop punk"
+      "Rock",
+      "Punk",
+      "Punk Rock"
     ],
     "pais": "AR",
     "fuente": "Wikipedia"
@@ -94,7 +93,7 @@
     "artista": "Attaque 77",
     "album": "Ángeles caídos",
     "año": 1992,
-    "sello": "",
+    "sello": "Radio Trípoli",
     "generos": [
       "Punk rock",
       "Alternative rock",
@@ -120,45 +119,51 @@
     "artista": "Fito Páez",
     "album": "Giros",
     "año": 1985,
-    "sello": "",
-    "generos": [],
+    "sello": "EMI",
+    "generos": [
+      "Rock",
+      "Pop Rock"
+    ],
     "pais": "AR",
     "fuente": "Wikipedia"
   },
   {
     "artista": "Coldplay",
     "album": "Parachutes",
-    "año": 2000,
+    "año": 2002,
     "sello": "Parlophone",
-    "generos": [],
-    "pais": "",
+    "generos": [
+      "Acoustic",
+      "Alternative",
+      "Alternative Rock"
+    ],
+    "pais": "XE",
     "fuente": "Wikipedia"
   },
   {
     "artista": "Coldplay",
     "album": "A Rush of Blood to the Head",
-    "año": 2002,
+    "año": 2007,
     "sello": "Parlophone",
     "generos": [
-      "Alternative rock",
-      "Post-Britpop",
-      "Indie rock"
+      "Rock",
+      "Pop",
+      "Alternative Rock"
     ],
-    "pais": "",
+    "pais": "DE",
     "fuente": "Wikipedia"
   },
   {
     "artista": "Coldplay",
     "album": "Mylo Xyloto",
     "año": 2011,
-    "sello": "Parlophone",
+    "sello": "Sync",
     "generos": [
-      "Alternative rock",
-      "Pop rock",
-      "Dance-rock",
-      "New wave"
+      "Alternative Rock",
+      "Pop Rock",
+      "Rock"
     ],
-    "pais": "",
+    "pais": "GB",
     "fuente": "Wikipedia"
   },
   {
@@ -238,12 +243,12 @@
     "artista": "Los Rodríguez",
     "album": "Palabras más, palabras menos",
     "año": 1995,
-    "sello": "",
+    "sello": "DRO EastWest S.A.",
     "generos": [
-      "Rock en español",
-      "Pop rock"
+      "Rock",
+      "Pop Rock"
     ],
-    "pais": "",
+    "pais": "ES",
     "fuente": "Wikipedia"
   },
   {
@@ -273,7 +278,7 @@
   {
     "artista": "Santos Inocentes",
     "album": "Emporio Bizarro",
-    "año": null,
+    "año": 1998,
     "sello": "",
     "generos": [
       "Rock latino"
@@ -292,14 +297,14 @@
       "Punk rock",
       "Reggae"
     ],
-    "pais": "",
+    "pais": "UY",
     "fuente": "https://www.discogs.com/release/7189094-Once-Tiros-Parvadomus"
   },
   {
     "artista": "Soda Stereo",
     "album": "Este es tu rock",
     "año": 2006,
-    "sello": "Sony BMG",
+    "sello": "Sony BMG Music Entertainment",
     "generos": [
       "Rock",
       "Rock alternativo"
