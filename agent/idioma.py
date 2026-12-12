@@ -187,13 +187,14 @@ def clasificar(cloud, root, prueba=False, log=print):
         except Exception as e:
             log("  no se pudo leer", nombre, e)
             continue
+        log(f"  {nombre}: {len(temas)} temas, {len(audio)} directos, subcarpetas con audio: {list(albums)[:4]}")
         if not temas:
             continue
         # ¿carpeta de artista (sus subcarpetas llevan el audio) o de álbum (audio en ella o más abajo)?
         if audio and albums:
             dudas.append({"ruta": nombre, "artista": nombre, "motivo": "Mezcla temas sueltos y álbumes"})
             continue
-        discos = bool(albums) and all(re.match(r"(?i)^(cd|disc|disco|dvd|vol|volume|lado|side|bonus)\b", a) for a in albums)
+        discos = bool(albums) and all(re.match(r"(?i)^(cd|disc|disco|dvd|vol|volume|lado|side|bonus)\s*\d*\b", a) for a in albums)
         if audio or not albums or discos:
             audio = audio or temas
             arts = [organizar.artist_of(f) for f in audio]
