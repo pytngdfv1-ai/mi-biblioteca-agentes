@@ -140,6 +140,7 @@ def clasificar(cloud, root, prueba=False, log=print):
     """Devuelve (movidos, dudas)."""
     base = root.rstrip("/")
     top = [(n, d) for n, d in cloud.list(base) if d and not n.startswith(("_", "."))]
+    log(f"Raíz: {len(top)} carpetas: " + ", ".join(n for n, _ in top[:40]))
     langs = {}
     for n, _ in top:
         if norm(n).replace(" ", "") in IDIOMAS:
