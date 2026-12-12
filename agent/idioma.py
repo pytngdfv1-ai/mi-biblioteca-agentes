@@ -101,12 +101,30 @@ def _es_audio(n):
     return n.lower().endswith(organizar.AUDIO)
 
 
+def _audios(cloud, ruta, prof=0):
+    """Nombres de audio de la carpeta y sus subcarpetas (hasta 3 niveles)."""
+    out, directo = [], 0
+    try:
+        items = cloud.list(ruta)
+    except Exception:
+        return out, directo
+    for n, d in items:
+        if not d and _es_audio(n):
+            out.append(n)
+    directo = len(out)
+    if prof < 3:
+        for n, d in items[:60]:
+            if d and not n.startswith(("_", ".")):
+                out += _audios(cloud, f"{ruta}/{n}", prof + 1)[0]
+    return out, directo
+
+
 def _ficha(cloud, base, nombre):
-    """Resumen de la carpeta [nombre] de la raíz: (audio_directo, subcarpetas, temas_de_todos_los_albumes)."""
+    """(audio_directo, subcarpetas_con_audio_directo, todos_los_temas). Es carpeta de ARTISTA si sus subcarpetas
+    tienen el audio; de ÁLBUM si el audio está en ella o más abajo (CD1, Disc 2…)."""
     items = cloud.list(f"{base}/{nombre}")
     audio = [n for n, d in items if not d and _es_audio(n)]
     subs = [n for n, d in items if d and not n.startswith(("_", "."))]
-    temas = list(audio)
     albums = {}
     for s in subs[:30]:
         try:
@@ -116,8 +134,8 @@ def _ficha(cloud, base, nombre):
         a = [n for n, d in its if not d and _es_audio(n)]
         if a:
             albums[s] = a
-            temas += a
-    return audio, subs, albums, temas
+    todos = _audios(cloud, f"{base}/{nombre}")[0]
+    return audio, subs, albums, todos
 
 
 def _mover_carpeta(cloud, orig, dest, conflictos):
@@ -169,17 +187,24 @@ def clasificar(cloud, root, prueba=False, log=print):
         except Exception as e:
             log("  no se pudo leer", nombre, e)
             continue
-        if not audio and not albums:
+        if not temas:
             continue
-        # ¿carpeta de artista (con álbumes) o de álbum (audio directo)?
+        # ¿carpeta de artista (sus subcarpetas llevan el audio) o de álbum (audio en ella o más abajo)?
         if audio and albums:
             dudas.append({"ruta": nombre, "artista": nombre, "motivo": "Mezcla temas sueltos y álbumes"})
             continue
-        if audio:
-            inv = False
-            arts = [organizar.artist_of(f, inv) for f in audio]
+        discos = bool(albums) and all(re.match(r"(?i)^(cd|disc|disco|dvd|vol|volume|lado|side|bonus)\b", a) for a in albums)
+        if audio or not albums or discos:
+            audio = audio or temas
+            arts = [organizar.artist_of(f) for f in audio]
             arts = [a for a in arts if a]
             artista = max(set(arts), key=arts.count) if arts and arts.count(max(set(arts), key=arts.count)) >= max(2, len(audio) // 2) else None
+            if not artista:
+                try:
+                    import sources
+                    artista = sources.artista_de_album(nombre)
+                except Exception:
+                    artista = None
             album = nombre
             titulos = [_titulo_tema(f) for f in audio]
             textos = [nombre] + titulos + ([artista] if artista else [])
@@ -199,7 +224,7 @@ def clasificar(cloud, root, prueba=False, log=print):
             idioma = decidir(es + es2, en + en2)
             motivo = f"Nombres: {es + es2} palabras en español, {en + en2} en inglés"
             if not idioma:
-                tema = _titulo_tema(audio[0] if audio else next(iter(albums.values()))[0])
+                tema = _titulo_tema(temas[0])
                 li = _letra_idioma(artista or nombre, tema)
                 if li:
                     idioma, motivo = li, "Letra de LRCLIB"
@@ -208,7 +233,7 @@ def clasificar(cloud, root, prueba=False, log=print):
             continue
         carpeta_l = nombre_lang[idioma]
         orig = f"{base}/{nombre}"
-        if audio:   # álbum suelto: <Idioma>/<Artista>/<Álbum> si se conoce el artista, si no <Idioma>/<Álbum>
+        if album:   # álbum suelto: <Idioma>/<Artista>/<Álbum> si se conoce el artista, si no <Idioma>/<Álbum>
             art_dir = existentes[idioma].get(organizar.norm(artista), artista) if artista else None
             dest = f"{base}/{carpeta_l}/{art_dir}/{album}" if art_dir else f"{base}/{carpeta_l}/{album}"
         else:
@@ -219,7 +244,7 @@ def clasificar(cloud, root, prueba=False, log=print):
             movidos.append(reg)
             continue
         try:
-            if audio and art_dir:
+            if album and art_dir:
                 cloud.mkdir(f"{base}/{carpeta_l}/{art_dir}")
             conflictos = []
             ok = _mover_carpeta(cloud, orig, dest, conflictos)
