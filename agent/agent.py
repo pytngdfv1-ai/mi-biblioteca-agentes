@@ -18,6 +18,7 @@ import nombres
 import extras
 import ficha
 import visual
+import idioma
 import malubicados
 import manual
 import organizar
@@ -409,6 +410,13 @@ def run_cloud(cfg, maxn, dry):
             if s_.get("ok"):
                 s_["ok"], s_["next"] = False, "2000-01-01"
         state["v190"] = now().strftime("%Y-%m-%d")
+    if not dry:
+        try:
+            mv, du = idioma.clasificar(cloud, root)
+            if mv or du:
+                idioma.guardar(cloud, mv, du)
+        except Exception as e:
+            print("idioma:", e)
     albums = scan(cloud, root)
     if not dry:
         for _ in range(3):
