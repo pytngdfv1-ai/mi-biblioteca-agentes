@@ -52,8 +52,7 @@ def _intentar(cloud, root, it, modo, st):
     return len(r.get("nota") or [])
 
 
-def main(modo):
-    cfg = agent.load_configs()[0]
+def _una(cfg, modo):
     cloud = clouds.make(cfg)
     root = "/" + cfg.get("folder", "").strip("/") if cfg.get("folder") else ""
     hoy = agent.now()
@@ -98,6 +97,15 @@ def main(modo):
     sr["actualizado"] = hoy.isoformat()
     cloud.put(f"{AG}/sin_resolver.json", json.dumps(sr, ensure_ascii=False).encode(), "application/json", overwrite=True)
     print(f"Sin resolver ({modo}): {len(lista)}")
+
+
+def main(modo):
+    for cfg in agent.load_configs():
+        print("== Nube:", cfg["name"])
+        try:
+            _una(cfg, modo)
+        except Exception as e:
+            print("Falló la nube", cfg["name"], e)
 
 
 if __name__ == "__main__":
