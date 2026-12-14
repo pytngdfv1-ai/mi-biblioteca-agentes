@@ -120,6 +120,12 @@ class WebDav(Cloud):
         r = self.s.request("DELETE", self._url(path), timeout=120)
         return r.status_code in (200, 202, 204)
 
+    def head(self, path, n=128):
+        """Primeros n bytes de un archivo (Range), para leer su cabecera sin bajarlo entero."""
+        r = self.s.get(self._url(path), headers={"Range": f"bytes=0-{n - 1}"}, timeout=60)
+        r.raise_for_status()
+        return r.content[:n]
+
     def put(self, path, data, ctype="application/octet-stream", overwrite=False):
         if not overwrite and self.exists(path):
             return False

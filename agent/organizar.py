@@ -4,7 +4,7 @@ allí los temas. Nunca mueve ni borra: el original queda y se avisa en _agente/d
 import re
 import unicodedata
 
-AUDIO = (".flac", ".mp3", ".m4a", ".ogg", ".opus", ".wav", ".aac")
+AUDIO = (".flac", ".mp3", ".m4a", ".mp4", ".ogg", ".opus", ".wav", ".aac")
 VARIOS = {"varios", "variosartistas", "artistasvarios", "various", "variousartists", "va", "compilado", "recopilatorio"}
 MAX_COPIAS = 12
 

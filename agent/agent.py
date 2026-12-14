@@ -25,7 +25,7 @@ import organizar
 import sueltos
 import sources as src
 
-AUDIO = (".flac", ".mp3", ".m4a", ".ogg", ".opus", ".wav", ".aac")
+AUDIO = (".flac", ".mp3", ".m4a", ".mp4", ".ogg", ".opus", ".wav", ".aac")
 IMG = (".jpg", ".jpeg", ".png", ".webp")
 from imagenes_nombre import FRONT, BACK
 AG = "_agente"

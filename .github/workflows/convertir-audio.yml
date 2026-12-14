@@ -1,0 +1,37 @@
+name: Convertir audio pesado
+
+on:
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo probar: lista candidatos y ahorro estimado, no cambia nada"
+        default: "true"
+      max:
+        description: "Máximo de archivos a convertir por corrida"
+        default: "30"
+
+concurrency:
+  group: agente-nube
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  convertir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    env:
+      KOOFR_EMAIL: ${{ secrets.KOOFR_EMAIL }}
+      KOOFR_APP_PASSWORD: ${{ secrets.KOOFR_APP_PASSWORD }}
+      KOOFR_FOLDER: ${{ secrets.KOOFR_FOLDER }}
+      CLOUDS: ${{ secrets.CLOUDS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r agent/requirements.txt
+      - working-directory: agent
+        run: python convertir.py ${{ github.event.inputs.prueba == 'false' && '--real' || '' }} --max ${{ github.event.inputs.max || '30' }}
