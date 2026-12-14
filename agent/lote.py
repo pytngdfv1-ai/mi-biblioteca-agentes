@@ -53,8 +53,7 @@ def _parchear_indice(cloud, root, rutas):
     return n
 
 
-def main():
-    cfg = agent.load_configs()[0]
+def _una(cfg):
     cloud = clouds.make(cfg)
     root = "/" + cfg.get("folder", "").strip("/") if cfg.get("folder") else ""
     hoy = agent.now().strftime("%Y-%m-%d")
@@ -235,6 +234,15 @@ def main():
     if seguir:
         open("/tmp/continuar", "w").write("1")
         print("Queda trabajo: continúa la cadena.")
+
+
+def main():
+    for cfg in agent.load_configs():
+        print("== Nube:", cfg["name"])
+        try:
+            _una(cfg)
+        except Exception as e:
+            print("Falló la nube", cfg["name"], e)
 
 
 if __name__ == "__main__":

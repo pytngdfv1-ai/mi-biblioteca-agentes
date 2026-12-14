@@ -154,11 +154,12 @@ def _mover_carpeta(cloud, orig, dest, conflictos):
     return ok
 
 
-def clasificar(cloud, root, prueba=False, log=print):
+def clasificar(cloud, root, prueba=False, log=print, solo=None):
     """Devuelve (movidos, dudas)."""
     base = root.rstrip("/")
     top = [(n, d) for n, d in cloud.list(base) if d and not n.startswith(("_", "."))]
     log(f"Raíz: {len(top)} carpetas: " + ", ".join(n for n, _ in top[:40]))
+    solo = {"es": "es", "espanol": "es", "español": "es", "en": "en", "ingles": "en", "inglés": "en"}.get(norm(solo or "").replace(" ", "") or "", None) if solo else None
     langs = {}
     for n, _ in top:
         if norm(n).replace(" ", "") in IDIOMAS:
@@ -232,6 +233,10 @@ def clasificar(cloud, root, prueba=False, log=print):
         if not idioma:
             dudas.append({"ruta": nombre, "artista": artista or nombre, "motivo": motivo or "Sin pistas claras"})
             continue
+        if solo and idioma != solo:
+            dudas.append({"ruta": nombre, "artista": artista or nombre,
+                          "motivo": "Es " + ("español" if idioma == "es" else "inglés") + ": va en la otra nube (muévela a mano)"})
+            continue
         carpeta_l = nombre_lang[idioma]
         orig = f"{base}/{nombre}"
         if album:   # álbum suelto: <Idioma>/<Artista>/<Álbum> si se conoce el artista, si no <Idioma>/<Álbum>
@@ -279,13 +284,17 @@ def guardar(cloud, movidos, dudas):
 def main(prueba=False):
     import agent
     import clouds
-    cfg = agent.load_configs()[0]
-    cloud = clouds.make(cfg)
-    root = "/" + cfg.get("folder", "").strip("/") if cfg.get("folder") else ""
-    movidos, dudas = clasificar(cloud, root, prueba)
-    print(f"Movidos: {len(movidos)} · Dudosos: {len(dudas)}")
-    if not prueba:
-        guardar(cloud, movidos, dudas)
+    for cfg in agent.load_configs():
+        print("== Nube:", cfg["name"])
+        try:
+            cloud = clouds.make(cfg)
+            root = "/" + cfg.get("folder", "").strip("/") if cfg.get("folder") else ""
+            movidos, dudas = clasificar(cloud, root, prueba, solo=cfg.get("idioma"))
+            print(f"Movidos: {len(movidos)} · Dudosos: {len(dudas)}")
+            if not prueba:
+                guardar(cloud, movidos, dudas)
+        except Exception as e:
+            print("Falló la nube", cfg["name"], e)
 
 
 if __name__ == "__main__":

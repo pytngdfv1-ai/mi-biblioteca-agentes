@@ -12,8 +12,7 @@ AG = "_agente"
 CAP = 150
 
 
-def main():
-    cfg = agent.load_configs()[0]
+def _una(cfg):
     cloud = clouds.make(cfg)
     root = "/" + cfg.get("folder", "").strip("/") if cfg.get("folder") else ""
     sp = f"{AG}/verificador.json"
@@ -50,6 +49,15 @@ def main():
     resueltos = [r for r, f in antes.items() if not idx.get(r)]
     print(f"Ya completos: {len(resueltos)}")
     cloud.put(sp, json.dumps(st, ensure_ascii=False).encode(), "application/json", overwrite=True)
+
+
+def main():
+    for cfg in agent.load_configs():
+        print("== Nube:", cfg["name"])
+        try:
+            _una(cfg)
+        except Exception as e:
+            print("Falló la nube", cfg["name"], e)
 
 
 if __name__ == "__main__":
