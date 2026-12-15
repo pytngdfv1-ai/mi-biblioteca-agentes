@@ -1,0 +1,20 @@
+name: Prueba CORS temporal
+on:
+  push:
+    branches: [prueba-cors-temp]
+jobs:
+  cors:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cabeceras CORS de Koofr (sin credenciales)
+        run: |
+          O="Origin: https://pytngdfv1-ai.github.io"
+          show() { grep -i -E "^HTTP|access-control|content-type|content-disposition|x-frame" | tr -d '\r'; }
+          echo "### 1. Enlace publico (id inexistente): preflight"
+          curl -s -m 30 -o /dev/null -D - -X OPTIONS -H "$O" -H "Access-Control-Request-Method: GET" "https://app.koofr.net/content/links/zzzzzzzz/files/get/a.json?path=/" | show
+          echo "### 2. Enlace publico (id inexistente): GET"
+          curl -s -m 30 -o /dev/null -D - -H "$O" "https://app.koofr.net/content/links/zzzzzzzz/files/get/a.json?path=/" | show
+          echo "### 3. Dominio corto k00.fr"
+          curl -s -m 30 -o /dev/null -D - -H "$O" https://k00.fr/zzzzzzzz | show
+          echo "### 4. API v2 publica: preflight"
+          curl -s -m 30 -o /dev/null -D - -X OPTIONS -H "$O" -H "Access-Control-Request-Method: GET" https://app.koofr.net/api/v2/public/links/zzzzzzzz | show
