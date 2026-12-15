@@ -552,6 +552,7 @@ def run_cloud(cfg, maxn, dry):
         print("Etiquetas originales:", etiquetas.completar(cloud, albums, root, state))
         print("Orden manual:", nombres.orden_manual(cloud, albums, root, state))
         print("Fichas refrescadas:", nombres.refrescar_renombrados(cloud, albums, root, state))
+        print("Nombres corregidos solos:", nombres.quitar_artista_auto(cloud, albums, root, state))
         print("Nombres con artista:", nombres.detectar(cloud, albums, root, state))
         print("Álbumes numerados:", nombres.numerar_auto(cloud, albums, root, state))
         print("Fichas verificadas y corregidas:", nombres.verificar_fichas(cloud, albums, root, state))
