@@ -220,6 +220,230 @@
   {
    "id": "/Musica/Español/Fito Paez/El Amor Después del Amor|numeracion",
    "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/Alta suciedad|sello",
+   "accion": "manual",
+   "valor": "DRO"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/El Salmon|generos",
+   "accion": "manual",
+   "valor": "Rock"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/Honestidad Brutal|sello",
+   "accion": "manual",
+   "valor": "Grabaciones Accidentales"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/Honestidad Brutal|generos",
+   "accion": "manual",
+   "valor": "Rock"
+  },
+  {
+   "id": "/Musica/Español/Enanitos Verdes/Combinaciones Premiadas|año",
+   "accion": "manual",
+   "valor": 2001
+  },
+  {
+   "id": "/Musica/Español/Enanitos Verdes/Combinaciones Premiadas|generos",
+   "accion": "manual",
+   "valor": "Rock en español"
+  },
+  {
+   "id": "/Musica/Español/La Franela/Hacer Un Puente|generos",
+   "accion": "manual",
+   "valor": "Reggae"
+  },
+  {
+   "id": "/Musica/Español/Los Auténticos Decadentes/El Milagro Argentino|año",
+   "accion": "manual",
+   "valor": 2004
+  },
+  {
+   "id": "/Musica/Español/Los Auténticos Decadentes/El Milagro Argentino|sello",
+   "accion": "manual",
+   "valor": "RCA"
+  },
+  {
+   "id": "/Musica/Español/Los Auténticos Decadentes/El Milagro Argentino|generos",
+   "accion": "manual",
+   "valor": "Rock, Ska"
+  },
+  {
+   "id": "/Musica/Español/Los Enanitos Verdes/Combinaciones Premiadas|año",
+   "accion": "manual",
+   "valor": 2001
+  },
+  {
+   "id": "/Musica/Español/Los Enanitos Verdes/Combinaciones Premiadas|generos",
+   "accion": "manual",
+   "valor": "Rock en español"
+  },
+  {
+   "id": "/Musica/Español/Los Fabulosos Cadillacs/El Ritmo Mundial|sello",
+   "accion": "manual",
+   "valor": "CBS"
+  },
+  {
+   "id": "/Musica/Español/Los Rodríguez/Sin Documentos (Edición Aniversario)|año",
+   "accion": "manual",
+   "valor": 1998
+  },
+  {
+   "id": "/Musica/Español/Los Rodríguez/Sin Documentos (Edición Aniversario)|generos",
+   "accion": "manual",
+   "valor": "Rock en español"
+  },
+  {
+   "id": "/Musica/Español/Pappo/Buscando un Amor|generos",
+   "accion": "manual",
+   "valor": "Blues rock, Hard rock"
+  },
+  {
+   "id": "/Musica/Español/Ratones Paranoicaos/Furtivos|año",
+   "accion": "manual",
+   "valor": 2001
+  },
+  {
+   "id": "/Musica/Español/Ratones Paranoicaos/Furtivos|generos",
+   "accion": "manual",
+   "valor": "Rock"
+  },
+  {
+   "id": "/Musica/Español/Ratones Paranoicaos/Girando|año",
+   "accion": "manual",
+   "valor": 2004
+  },
+  {
+   "id": "/Musica/Español/Ratones Paranoicaos/Girando|generos",
+   "accion": "manual",
+   "valor": "Rock and roll, Rock psicodélico"
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/Doble Vida (Remastered)|generos",
+   "accion": "manual",
+   "valor": "Pop rock, New wave"
+  },
+  {
+   "id": "/Musica/Inglés/a‐ha/MTV Unplugged - Summer Solstice|sello",
+   "accion": "manual",
+   "valor": "We Love Music"
+  },
+  {
+   "id": "/Musica/Inglés/a‐ha/Take On Me (MTV Unplugged Edit)|año",
+   "accion": "manual",
+   "valor": 2017
+  },
+  {
+   "id": "/Musica/Inglés/a‐ha/Take On Me (MTV Unplugged Edit)|generos",
+   "accion": "manual",
+   "valor": "Pop"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/Alta suciedad|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/El Salmon|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/Honestidad Brutal|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Andrés Calamaro/Los Rodríguez|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Catupecu Machu/El Número Imperfecto|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Catupecu Machu/Laberintos Entre Aristas Y Dialectos|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/La Franela/Hacer Un Puente|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Las Pelotas/Esperando el Milagro|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Los Enanitos Verdes/Big Bang|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Los Enanitos Verdes/Combinaciones Premiadas|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Los Fabulosos Cadillacs/El León|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Los Fabulosos Cadillacs/El Ritmo Mundial|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Los Fabulosos Cadillacs/Rey Azúcar|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Los Rodríguez/Hasta luego|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Pappo/Buscando un Amor|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/De Música Ligera|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/Doble Vida (Remastered)|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/Nada Personal|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Soda Stereo/Nada Personal (Remastered)|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Español/Virus/Relax|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/A Ha/MTV Unplugged - Summer Solstice|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/The Cranberries/Animal Instinct|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/The Cranberries/Bury The Hatchet|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/The Cranberries/No Need to Argue|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/The Cranberries/Ode To My Family|nombres",
+   "accion": "aceptar"
+  },
+  {
+   "id": "/Musica/Inglés/The Cranberries/Zombie|nombres",
+   "accion": "aceptar"
   }
  ]
 }
