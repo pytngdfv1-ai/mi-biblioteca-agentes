@@ -59,6 +59,45 @@ def detectar(cloud, albums, root, state):
     return len(props)
 
 
+MAX_AUTO_N = 20
+
+
+def quitar_artista_auto(cloud, albums, root, state, log=print):
+    """Quita «Artista - » / « - Artista» del nombre de cada tema dentro de <Idioma>/<Artista>/<Álbum>/ (también si es
+    un tema suelto de un álbum incompleto). Renombra solo, acompaña a la letra, y nunca pisa un archivo existente."""
+    n = 0
+    resueltas = state.get("dudas_resueltas") or {}
+    for path, files in albums:
+        if n >= MAX_AUTO_N:
+            break
+        parts = [p for p in path[len(root):].split("/") if p]
+        if len(parts) < 3 or f"{path}|nombres" in resueltas:
+            continue
+        artista = parts[-2]
+        if organizar.norm(artista) in organizar.VARIOS:
+            continue
+        pares, nuevos = [], set()
+        for f in files:
+            if not f.lower().endswith(organizar.AUDIO):
+                continue
+            nn = _nuevo(f, artista)
+            if nn and nn != f and nn not in files and nn not in nuevos:
+                nuevos.add(nn)
+                pares.append([f, nn])
+        if not pares:
+            continue
+        try:
+            r = renombrar(cloud, path, pares, log)
+            if r:
+                refrescar_ficha(cloud, path, root, log)
+                state.get("albums", {}).pop(path, None)
+                n += 1
+                log(f"  nombres corregidos {path}: {r} temas")
+        except Exception as e:
+            log("  quitar artista falló", path, e)
+    return n
+
+
 def _sim(a, b):
     a, b = organizar.norm(a), organizar.norm(b)
     return bool(a and b) and (a == b or difflib.SequenceMatcher(None, a, b).ratio() >= .9)
