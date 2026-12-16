@@ -3,6 +3,7 @@ que el usuario deja desde la app (respuestas.json). Nunca borra datos: solo escr
 import json
 import os
 
+import ia
 import nombres
 
 AG = "_agente"
@@ -64,6 +65,10 @@ def aplicar(cloud, st, root, log=print):
             resp += [r for r in json.load(open(rc, encoding="utf-8")).get("respuestas", []) if r.get("id") not in ya]
     except Exception as e:
         log("respuestas_claude ilegibles:", e)
+    try:
+        resp += ia.respuestas(st, log)
+    except Exception as e:
+        log("ia:", e)
     if not resp:
         return 0
     hechas = 0
