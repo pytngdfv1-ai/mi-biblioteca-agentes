@@ -343,5 +343,21 @@
     ],
     "pais": "",
     "fuente": "YouTube (Sesiones ¡FA! #17)"
+  },
+  {
+    "artista": "Andrés Calamaro",
+    "album": "flaca",
+    "sello": "DRO",
+    "generos": [
+      "Pop",
+      "Rock"
+    ],
+    "fuente": "Qobuz"
+  },
+  {
+    "artista": "Maná & Los Enanitos Verdes",
+    "album": "Combinaciones Premiadas",
+    "sello": "Universal Special Products",
+    "fuente": "Discogs"
   }
 ]
