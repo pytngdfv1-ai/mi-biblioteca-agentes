@@ -11,12 +11,14 @@ concurrency:
 
 permissions:
   contents: read
+  models: read
 
 jobs:
   reparar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       KOOFR_EMAIL: ${{ secrets.KOOFR_EMAIL }}
       KOOFR_APP_PASSWORD: ${{ secrets.KOOFR_APP_PASSWORD }}
       KOOFR_FOLDER: ${{ secrets.KOOFR_FOLDER }}
